@@ -15,6 +15,12 @@ import {
 import { LESSONS } from '../data/lessons';
 import { ModuleId } from '../types/study';
 import { LessonDiagram } from './LessonDiagrams';
+import {
+  classifyBullet,
+  parseColonDotSublist,
+  parseInlineOrderedList,
+  splitLabelAndBody,
+} from '../utils/lessonFormatting';
 
 interface LessonsViewProps {
   selectedLessonId: string;
@@ -23,6 +29,252 @@ interface LessonsViewProps {
   onToggleReviewed: (lessonId: string) => void;
   onPracticeModuleQuiz: (moduleId: ModuleId) => void;
 }
+
+const FormattedLabelText: React.FC<{
+  text: string;
+  maxLabelLen?: number;
+  inheritColor?: boolean;
+}> = ({ text, maxLabelLen = 70, inheritColor = false }) => {
+  const { label, separator, rest } = splitLabelAndBody(text);
+  if (!label || !separator || label.length > maxLabelLen) {
+    return <>{text}</>;
+  }
+  return (
+    <>
+      <span
+        className={`font-semibold ${
+          inheritColor ? '' : 'text-slate-900 dark:text-slate-100'
+        }`}
+      >
+        {label}
+        {separator}
+      </span>
+      {rest}
+    </>
+  );
+};
+
+const StructuredParagraph: React.FC<{ text: string }> = ({ text }) => {
+  const ordered = parseInlineOrderedList(text);
+  if (ordered) {
+    return (
+      <div className="space-y-2 max-w-[75ch]">
+        {ordered.lead && (
+          <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
+            <FormattedLabelText text={ordered.lead} maxLabelLen={36} />
+          </p>
+        )}
+        <ol className="ml-4 sm:ml-6 pl-3.5 border-l-2 border-teal-200 dark:border-teal-800/70 space-y-1.5">
+          {ordered.items.map((item, idx) => (
+            <li
+              key={idx}
+              className="flex items-start gap-2.5 text-[14.5px] leading-relaxed text-slate-700 dark:text-slate-300"
+            >
+              <span className="font-mono-tabular text-xs font-semibold text-teal-700 dark:text-teal-400 shrink-0 mt-0.5 min-w-[1.25rem]">
+                {item.marker}
+              </span>
+              <span>
+                <FormattedLabelText text={item.text} />
+              </span>
+            </li>
+          ))}
+        </ol>
+        {ordered.after && (
+          <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300 pt-0.5">
+            <FormattedLabelText text={ordered.after} maxLabelLen={36} />
+          </p>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <p className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300 max-w-[75ch]">
+      <FormattedLabelText text={text} maxLabelLen={36} />
+    </p>
+  );
+};
+
+const StructuredBulletItem: React.FC<{ text: string }> = ({ text }) => {
+  const { orderedMarker, body } = classifyBullet(text);
+  const inlineList = parseInlineOrderedList(body);
+  const colonDotList = !inlineList ? parseColonDotSublist(body) : null;
+
+  const renderBodyWithSublists = (rawBody: string, nested: boolean) => {
+    if (inlineList) {
+      return (
+        <div className="space-y-1.5 min-w-0 flex-1">
+          {inlineList.lead && (
+            <div>
+              <FormattedLabelText text={inlineList.lead} />
+            </div>
+          )}
+          <ol
+            className={`${
+              nested ? 'ml-2 sm:ml-3' : 'ml-3 sm:ml-5'
+            } pl-3 border-l-2 border-slate-200 dark:border-slate-700 space-y-1`}
+          >
+            {inlineList.items.map((item, idx) => (
+              <li
+                key={idx}
+                className="flex items-start gap-2 text-sm leading-relaxed text-slate-700 dark:text-slate-300"
+              >
+                <span className="font-mono-tabular text-xs font-semibold text-teal-700 dark:text-teal-400 shrink-0 mt-0.5 min-w-[1.15rem]">
+                  {item.marker}
+                </span>
+                <span>
+                  <FormattedLabelText text={item.text} />
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      );
+    }
+
+    if (colonDotList) {
+      return (
+        <div className="space-y-1.5 min-w-0 flex-1">
+          <div className="font-semibold text-slate-900 dark:text-slate-100">
+            {colonDotList.lead}
+          </div>
+          <ul
+            className={`${
+              nested ? 'ml-2 sm:ml-3' : 'ml-3 sm:ml-5'
+            } pl-3 border-l-2 border-slate-200 dark:border-slate-700 space-y-1`}
+          >
+            {colonDotList.items.map((sub, idx) => (
+              <li
+                key={idx}
+                className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 pl-3.5 relative before:content-['–'] before:absolute before:left-0 before:text-teal-600 dark:before:text-teal-400"
+              >
+                <FormattedLabelText text={sub} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      );
+    }
+
+    return (
+      <div className="min-w-0 flex-1">
+        <FormattedLabelText text={rawBody} />
+      </div>
+    );
+  };
+
+  if (orderedMarker) {
+    return (
+      <li className="ml-4 sm:ml-6 pl-3 border-l-2 border-teal-200/80 dark:border-teal-800/70 flex items-start gap-2.5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+        <span className="font-mono-tabular text-xs font-semibold text-teal-700 dark:text-teal-400 shrink-0 mt-0.5">
+          {orderedMarker}
+        </span>
+        {renderBodyWithSublists(body, true)}
+      </li>
+    );
+  }
+
+  return (
+    <li className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-teal-600 dark:before:text-teal-400">
+      {renderBodyWithSublists(body, false)}
+    </li>
+  );
+};
+
+const StructuredTableCell: React.FC<{ text: string; isFirstCol: boolean }> = ({
+  text,
+  isFirstCol,
+}) => {
+  if (text.includes('\n')) {
+    const lines = text.split('\n').map((l) => l.trim()).filter(Boolean);
+    return (
+      <div className="space-y-1">
+        {lines.map((line, idx) => {
+          if (line.startsWith('• ')) {
+            return (
+              <div
+                key={idx}
+                className="pl-3.5 relative before:content-['•'] before:absolute before:left-0 before:text-teal-600 dark:before:text-teal-400"
+              >
+                <FormattedLabelText text={line.slice(2)} inheritColor={isFirstCol} />
+              </div>
+            );
+          }
+          return (
+            <div key={idx}>
+              <FormattedLabelText text={line} inheritColor={isFirstCol} />
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
+  const ordered = parseInlineOrderedList(text);
+  if (ordered) {
+    return (
+      <div className="space-y-1.5">
+        {ordered.lead && (
+          <div>
+            <FormattedLabelText text={ordered.lead} inheritColor={isFirstCol} />
+          </div>
+        )}
+        <ol className="ml-2.5 pl-2.5 border-l-2 border-teal-200/80 dark:border-teal-800/60 space-y-1">
+          {ordered.items.map((item, idx) => (
+            <li key={idx} className="flex items-start gap-1.5">
+              <span className="font-mono-tabular text-[11px] font-semibold text-teal-700 dark:text-teal-400 shrink-0 mt-0.5">
+                {item.marker}
+              </span>
+              <span>
+                <FormattedLabelText text={item.text} inheritColor={isFirstCol} />
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
+
+  return <FormattedLabelText text={text} inheritColor={isFirstCol} maxLabelLen={45} />;
+};
+
+const StructuredNoteItem: React.FC<{
+  text: string;
+  bulletPrefix?: string;
+}> = ({ text, bulletPrefix }) => {
+  const ordered = parseInlineOrderedList(text);
+  if (ordered) {
+    return (
+      <div className="space-y-1.5 leading-relaxed">
+        {ordered.lead && (
+          <div>
+            {bulletPrefix && <span className="mr-1">{bulletPrefix}</span>}
+            <FormattedLabelText text={ordered.lead} inheritColor />
+          </div>
+        )}
+        <ol className="ml-4 pl-3 border-l-2 border-current/20 space-y-1">
+          {ordered.items.map((item, idx) => (
+            <li key={idx} className="flex items-start gap-2">
+              <span className="font-mono-tabular text-xs font-semibold shrink-0 mt-0.5">
+                {item.marker}
+              </span>
+              <span>
+                <FormattedLabelText text={item.text} inheritColor />
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
+
+  return (
+    <div className="leading-relaxed">
+      {bulletPrefix && <span className="mr-1">{bulletPrefix}</span>}
+      <FormattedLabelText text={text} inheritColor />
+    </div>
+  );
+};
 
 export const LessonsView: React.FC<LessonsViewProps> = ({
   selectedLessonId,
@@ -279,22 +531,12 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
                   {section.heading}
                 </h2>
                 {section.paragraphs.map((p, pIdx) => (
-                  <p
-                    key={pIdx}
-                    className="text-[15px] leading-relaxed text-slate-700 dark:text-slate-300 max-w-[75ch]"
-                  >
-                    {p}
-                  </p>
+                  <StructuredParagraph key={pIdx} text={p} />
                 ))}
                 {section.bullets && (
-                  <ul className="space-y-2 pt-1">
+                  <ul className="space-y-2.5 pt-1">
                     {section.bullets.map((b, bIdx) => (
-                      <li
-                        key={bIdx}
-                        className="text-sm leading-relaxed text-slate-700 dark:text-slate-300 pl-4 relative before:content-['•'] before:absolute before:left-0 before:text-teal-600 dark:before:text-teal-400"
-                      >
-                        {b}
-                      </li>
+                      <StructuredBulletItem key={bIdx} text={b} />
                     ))}
                   </ul>
                 )}
@@ -331,13 +573,13 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
                               {row.map((cell, cIdx) => (
                                 <td
                                   key={cIdx}
-                                  className={`px-3 sm:px-4 py-3 align-top leading-relaxed whitespace-pre-line ${
+                                  className={`px-3 sm:px-4 py-3 align-top leading-relaxed ${
                                     cIdx === 0
                                       ? 'font-medium text-slate-900 dark:text-slate-100'
                                       : 'text-slate-600 dark:text-slate-300'
                                   }`}
                                 >
-                                  {cell}
+                                  <StructuredTableCell text={cell} isFirstCol={cIdx === 0} />
                                 </td>
                               ))}
                             </tr>
@@ -359,8 +601,8 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
             </div>
             <ul className="space-y-2 text-sm text-slate-700 dark:text-slate-300">
               {currentLesson.concreteExamples.map((ex, idx) => (
-                <li key={idx} className="leading-relaxed">
-                  {ex}
+                <li key={idx}>
+                  <StructuredNoteItem text={ex} />
                 </li>
               ))}
             </ul>
@@ -375,8 +617,8 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
               </div>
               <ul className="space-y-2 text-sm text-amber-950/90 dark:text-amber-100/90">
                 {currentLesson.examTraps.map((trap, idx) => (
-                  <li key={idx} className="leading-relaxed">
-                    • {trap}
+                  <li key={idx}>
+                    <StructuredNoteItem text={trap} bulletPrefix="•" />
                   </li>
                 ))}
               </ul>
@@ -389,8 +631,8 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
               </div>
               <ul className="space-y-2 text-sm text-teal-950/90 dark:text-teal-100/90">
                 {currentLesson.examFocus.map((focus, idx) => (
-                  <li key={idx} className="leading-relaxed">
-                    • {focus}
+                  <li key={idx}>
+                    <StructuredNoteItem text={focus} bulletPrefix="•" />
                   </li>
                 ))}
               </ul>
@@ -423,7 +665,9 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
             {currentLesson.keyTakeaways.map((tk, idx) => (
               <li key={idx} className="flex items-start gap-2">
                 <span className="text-teal-600 dark:text-teal-400 font-semibold">—</span>
-                <span>{tk}</span>
+                <div className="min-w-0 flex-1">
+                  <StructuredNoteItem text={tk} />
+                </div>
               </li>
             ))}
           </ul>
