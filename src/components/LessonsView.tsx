@@ -655,9 +655,14 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
             <button
               type="button"
               onClick={() => onToggleReviewed(currentLesson.id)}
-              className="min-h-[36px] text-xs font-medium text-teal-700 dark:text-teal-400 hover:underline whitespace-nowrap shrink-0"
+              className={`min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 flex items-center gap-1.5 ${
+                isReviewed
+                  ? 'bg-teal-700 dark:bg-teal-600 border-teal-700 dark:border-teal-600 text-white'
+                  : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+              }`}
             >
-              {isReviewed ? 'Reviewed ✓ (Click to unmark)' : 'Mark Lesson Reviewed'}
+              <BookmarkCheck className="w-3.5 h-3.5 shrink-0" />
+              <span>{isReviewed ? 'Reviewed' : 'Mark as Reviewed'}</span>
             </button>
           </div>
 
@@ -684,7 +689,7 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
                     : 'border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-600 cursor-not-allowed'
                 }`}
               >
-                <ArrowLeft className="w-3.5 h-3.5" />
+                <ArrowLeft className="w-3.5 h-3.5 shrink-0" />
                 <span>Previous</span>
               </button>
               <button
@@ -698,7 +703,7 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
                 }`}
               >
                 <span>Next Lesson</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </button>
             </div>
 

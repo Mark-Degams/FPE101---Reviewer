@@ -8,8 +8,14 @@ import {
 import { ModuleId } from '../types/study';
 import { parseInlineOrderedList } from '../utils/lessonFormatting';
 
+type SummaryMode = 'detailed' | 'short';
+
 function matchesSubItem(sub: QuickDefinitionSubItem, q: string): boolean {
-  if (sub.word.toLowerCase().includes(q) || sub.meaning.toLowerCase().includes(q)) {
+  if (
+    sub.word.toLowerCase().includes(q) ||
+    sub.meaning.toLowerCase().includes(q) ||
+    sub.shortMeaning.toLowerCase().includes(q)
+  ) {
     return true;
   }
   return sub.subItems ? sub.subItems.some((nested) => matchesSubItem(nested, q)) : false;
@@ -18,7 +24,9 @@ function matchesSubItem(sub: QuickDefinitionSubItem, q: string): boolean {
 function filterEntry(entry: QuickDefinitionEntry, q: string): QuickDefinitionEntry | null {
   if (!q) return entry;
   const selfMatch =
-    entry.word.toLowerCase().includes(q) || entry.meaning.toLowerCase().includes(q);
+    entry.word.toLowerCase().includes(q) ||
+    entry.meaning.toLowerCase().includes(q) ||
+    entry.shortMeaning.toLowerCase().includes(q);
   if (selfMatch) return entry;
 
   if (!entry.subItems) return null;
@@ -53,26 +61,33 @@ const DefinitionMeaningText: React.FC<{ meaning: string }> = ({ meaning }) => {
   );
 };
 
-const SubDefinitionRow: React.FC<{ sub: QuickDefinitionSubItem }> = ({ sub }) => (
-  <li className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-    <div>
-      <span className="font-semibold text-slate-900 dark:text-slate-100">{sub.word}:</span>{' '}
-      <span className="text-slate-600 dark:text-slate-300">
-        <DefinitionMeaningText meaning={sub.meaning} />
-      </span>
-    </div>
-    {sub.subItems && sub.subItems.length > 0 && (
-      <ul className="ml-4 sm:ml-5 mt-1.5 pl-3 border-l-2 border-slate-200 dark:border-slate-700 space-y-1">
-        {sub.subItems.map((nested, idx) => (
-          <SubDefinitionRow key={idx} sub={nested} />
-        ))}
-      </ul>
-    )}
-  </li>
-);
+const SubDefinitionRow: React.FC<{ sub: QuickDefinitionSubItem; mode: SummaryMode }> = ({
+  sub,
+  mode,
+}) => {
+  const text = mode === 'short' ? sub.shortMeaning : sub.meaning;
+  return (
+    <li className="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+      <div>
+        <span className="font-semibold text-slate-900 dark:text-slate-100">{sub.word}:</span>{' '}
+        <span className="text-slate-600 dark:text-slate-300">
+          {mode === 'short' ? <span>{text}</span> : <DefinitionMeaningText meaning={text} />}
+        </span>
+      </div>
+      {sub.subItems && sub.subItems.length > 0 && (
+        <ul className="ml-4 sm:ml-5 mt-1.5 pl-3 border-l-2 border-slate-200 dark:border-slate-700 space-y-1">
+          {sub.subItems.map((nested, idx) => (
+            <SubDefinitionRow key={idx} sub={nested} mode={mode} />
+          ))}
+        </ul>
+      )}
+    </li>
+  );
+};
 
 export const QuickSheetView: React.FC = () => {
   const [moduleFilter, setModuleFilter] = useState<'all' | ModuleId>('all');
+  const [summaryMode, setSummaryMode] = useState<SummaryMode>('detailed');
   const [searchQuery, setSearchQuery] = useState('');
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
@@ -111,8 +126,17 @@ export const QuickSheetView: React.FC = () => {
               FPE 101 Definitions Quick Sheet (Modules 3–5)
             </h1>
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
-              Complete exam definitions organized in <strong>Word: meaning</strong> format with
-              indented sub-concepts, theorists, laws, and Mindanao customary terms.
+              {summaryMode === 'short' ? (
+                <>
+                  <strong>Short Summary mode:</strong> Direct-to-the-point <strong>Word: meaning</strong>{' '}
+                  definitions with indented sub-concepts for rapid recall.
+                </>
+              ) : (
+                <>
+                  Complete exam definitions organized in <strong>Word: meaning</strong> format with
+                  indented sub-concepts, theorists, laws, and Mindanao customary terms.
+                </>
+              )}
             </p>
           </div>
           <button
@@ -125,48 +149,83 @@ export const QuickSheetView: React.FC = () => {
           </button>
         </div>
 
-        {/* Module Filter + Definition Search */}
-        <div className="no-print pt-3 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-1.5">
-            {(['all', 3, 4, 5] as const).map((m) => (
+        {/* Summary Mode Switch + Module Filter + Definition Search */}
+        <div className="no-print pt-3 border-t border-slate-200 dark:border-slate-800 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-1.5">
+              {(['all', 3, 4, 5] as const).map((m) => (
+                <button
+                  key={String(m)}
+                  type="button"
+                  onClick={() => setModuleFilter(m)}
+                  className={`min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
+                    moduleFilter === m
+                      ? 'bg-teal-700 dark:bg-teal-600 border-teal-700 dark:border-teal-600 text-white'
+                      : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  {m === 'all' ? 'All Modules (3–5)' : `Module ${m}`}
+                </button>
+              ))}
+            </div>
+
+            {/* Mode Switch: With Summary vs Short Summary */}
+            <div
+              role="group"
+              aria-label="Summary detail mode"
+              className="inline-flex items-center p-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700/80"
+            >
               <button
-                key={String(m)}
                 type="button"
-                onClick={() => setModuleFilter(m)}
-                className={`min-h-[40px] px-3.5 py-1.5 rounded-lg text-xs font-medium border transition-colors whitespace-nowrap shrink-0 ${
-                  moduleFilter === m
-                    ? 'bg-teal-700 dark:bg-teal-600 border-teal-700 dark:border-teal-600 text-white'
-                    : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800'
+                onClick={() => setSummaryMode('detailed')}
+                className={`min-h-[36px] px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  summaryMode === 'detailed'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
-                {m === 'all' ? 'All Modules (3–5)' : `Module ${m}`}
+                With Summary
               </button>
-            ))}
-            <span className="text-xs font-mono-tabular text-slate-500 dark:text-slate-400 ml-1">
+              <button
+                type="button"
+                onClick={() => setSummaryMode('short')}
+                className={`min-h-[36px] px-3 py-1.5 rounded-md text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${
+                  summaryMode === 'short'
+                    ? 'bg-white dark:bg-slate-900 text-teal-800 dark:text-teal-300 shadow-xs'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
+                }`}
+              >
+                Short Summary
+              </button>
+            </div>
+          </div>
+
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <span className="text-xs font-mono-tabular text-slate-500 dark:text-slate-400">
               {totalCounts.total} definitions ({totalCounts.entries} terms ·{' '}
               {totalCounts.subDefinitions} sub-items)
             </span>
-          </div>
 
-          <div className="relative w-full md:w-80">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search any word or meaning..."
-              className="w-full min-h-[44px] pl-9 pr-9 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery('')}
-                aria-label="Clear search"
-                className="min-w-[36px] min-h-[36px] flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
+            <div className="relative w-full sm:w-80">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search any word or meaning..."
+                className="w-full min-h-[44px] pl-9 pr-9 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/40 focus:border-teal-500"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  aria-label="Clear search"
+                  className="min-w-[36px] min-h-[36px] flex items-center justify-center absolute right-1 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
+            </div>
           </div>
         </div>
       </section>
@@ -203,13 +262,13 @@ export const QuickSheetView: React.FC = () => {
                       <span className="font-semibold text-teal-800 dark:text-teal-300">
                         {entry.word}:
                       </span>{' '}
-                      <span>{entry.meaning}</span>
+                      <span>{summaryMode === 'short' ? entry.shortMeaning : entry.meaning}</span>
                     </div>
 
                     {entry.subItems && entry.subItems.length > 0 && (
                       <ul className="ml-5 sm:ml-7 mt-2 pl-3.5 border-l-2 border-teal-200 dark:border-teal-800/70 space-y-1.5">
                         {entry.subItems.map((sub, idx) => (
-                          <SubDefinitionRow key={idx} sub={sub} />
+                          <SubDefinitionRow key={idx} sub={sub} mode={summaryMode} />
                         ))}
                       </ul>
                     )}
