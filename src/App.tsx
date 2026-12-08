@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { OverviewView } from './components/OverviewView';
 import { LessonsView } from './components/LessonsView';
@@ -71,6 +71,15 @@ export default function App() {
   const [quizModuleFilter, setQuizModuleFilter] = useState<'all' | ModuleId>('all');
   const [quizTypeFilter, setQuizTypeFilter] = useState<'all' | 'mcq' | 'direct'>('direct');
   const [quizMissedOnly, setQuizMissedOnly] = useState<boolean>(false);
+  const [quickSheetSearchRequest, setQuickSheetSearchRequest] = useState<{
+    query: string;
+    nonce: number;
+  } | null>(null);
+
+  // Per-tab scroll restoration so switching navbar tabs returns you exactly where you left off
+  const scrollPositionsRef = useRef<Partial<Record<NavTab, number>>>({});
+  const activeTabRef = useRef<NavTab>(activeTab);
+  activeTabRef.current = activeTab;
 
   useEffect(() => {
     const root = document.documentElement;
@@ -159,6 +168,31 @@ export default function App() {
     });
   }, []);
 
+  const navigateToTab = useCallback(
+    (nextTab: NavTab, scrollMode: 'restore' | 'top' | 'none' = 'restore') => {
+      const prevTab = activeTabRef.current;
+      scrollPositionsRef.current[prevTab] = window.scrollY;
+      if (scrollMode === 'top') {
+        scrollPositionsRef.current[nextTab] = 0;
+      }
+      if (nextTab === prevTab) {
+        if (scrollMode === 'top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        return;
+      }
+      setActiveTab(nextTab);
+      if (scrollMode === 'none') return;
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const savedY = scrollPositionsRef.current[nextTab] ?? 0;
+          window.scrollTo({ top: savedY, behavior: 'auto' });
+        });
+      });
+    },
+    []
+  );
+
   const handleLaunchQuizMode = useCallback(
     (mode: 'missed' | 'direct' | 'all', moduleFilter: ModuleId | 'all' = 'all') => {
       setQuizModuleFilter(moduleFilter);
@@ -172,17 +206,27 @@ export default function App() {
         setQuizTypeFilter('all');
         setQuizMissedOnly(false);
       }
-      setActiveTab('quizzes');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      navigateToTab('quizzes', 'top');
     },
-    []
+    [navigateToTab]
   );
 
-  const handleJumpToLesson = useCallback((lessonId: string) => {
-    setSelectedLessonId(lessonId);
-    setActiveTab('lessons');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
+  const handleJumpToLesson = useCallback(
+    (lessonId: string) => {
+      setSelectedLessonId(lessonId);
+      navigateToTab('lessons', 'top');
+    },
+    [navigateToTab]
+  );
+
+  const handleJumpToQuickSheet = useCallback(
+    (query: string) => {
+      const trimmed = query.trim();
+      navigateToTab('quicksheet', trimmed ? 'none' : 'top');
+      setQuickSheetSearchRequest({ query: trimmed, nonce: Date.now() });
+    },
+    [navigateToTab]
+  );
 
   const handleResetProgress = useCallback(() => {
     setProgress(DEFAULT_PROGRESS);
@@ -205,16 +249,16 @@ export default function App() {
   })();
 
   return (
-    <div className="min-h-screen overflow-x-hidden flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
-      {/* Top Navigation Bar (sticky on desktop, natural scroll on mobile to keep bottom study bar compact) */}
-      <header className="no-print md:sticky md:top-0 z-30 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm">
+    <div className="min-h-screen overflow-x-clip flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+      {/* Top Navigation Bar (locked at top on all screen sizes) */}
+      <header className="no-print sticky top-0 z-40 border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm">
         <div className="max-w-7xl mx-auto px-3.5 sm:px-6 flex flex-col md:flex-row md:h-16 md:items-center md:justify-between md:gap-8">
           {/* Mobile Row 1 / Desktop Left+Right */}
           <div className="h-11 md:h-auto flex items-center justify-between gap-3 md:contents">
             {/* Brand Wordmark */}
             <button
               type="button"
-              onClick={() => setActiveTab('overview')}
+              onClick={() => navigateToTab('overview')}
               className="font-display text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0 md:order-1 min-h-[40px] flex items-center"
             >
               FPE 101 Reviewer
@@ -252,7 +296,7 @@ export default function App() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setActiveTab(item.id)}
+                  onClick={() => navigateToTab(item.id)}
                   className={`min-h-[40px] px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 ${
                     active
                       ? 'text-teal-700 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/60'
@@ -267,19 +311,19 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Content */}
+      {/* Main Content (all tabs remain mounted so state and scroll position return intact) */}
       <main className="flex-1 max-w-7xl w-full mx-auto px-3.5 sm:px-6 py-4 sm:py-8">
-        {activeTab === 'overview' && (
+        <div className={activeTab === 'overview' ? 'block' : 'hidden'}>
           <OverviewView
             progress={progress}
-            onNavigate={(tab) => setActiveTab(tab)}
+            onNavigate={(tab) => navigateToTab(tab)}
             onLaunchQuizMode={handleLaunchQuizMode}
             onOpenLesson={handleJumpToLesson}
             onResetProgress={handleResetProgress}
           />
-        )}
+        </div>
 
-        {activeTab === 'lessons' && (
+        <div className={activeTab === 'lessons' ? 'block' : 'hidden'}>
           <LessonsView
             selectedLessonId={selectedLessonId}
             reviewedLessons={progress.reviewedLessons}
@@ -287,9 +331,9 @@ export default function App() {
             onToggleReviewed={handleToggleReviewed}
             onPracticeModuleQuiz={(modId) => handleLaunchQuizMode('all', modId)}
           />
-        )}
+        </div>
 
-        {activeTab === 'quizzes' && (
+        <div className={activeTab === 'quizzes' ? 'block' : 'hidden'}>
           <QuizzesView
             moduleFilter={quizModuleFilter}
             typeFilter={quizTypeFilter}
@@ -302,27 +346,31 @@ export default function App() {
             onRecordAnswer={handleRecordQuizAnswer}
             onJumpToLesson={handleJumpToLesson}
           />
-        )}
+        </div>
 
-        {activeTab === 'essays' && (
+        <div className={activeTab === 'essays' ? 'block' : 'hidden'}>
           <EssaysView
             essayDrafts={progress.essayDrafts}
             essayRubrics={progress.essayRubrics}
             onUpdateDraft={handleUpdateEssayDraft}
             onToggleRubricItem={handleToggleRubricItem}
           />
-        )}
+        </div>
 
-        {activeTab === 'glossary' && <GlossaryView onJumpToLesson={handleJumpToLesson} />}
+        <div className={activeTab === 'glossary' ? 'block' : 'hidden'}>
+          <GlossaryView onJumpToLesson={handleJumpToLesson} />
+        </div>
 
-        {activeTab === 'quicksheet' && <QuickSheetView />}
+        <div className={activeTab === 'quicksheet' ? 'block' : 'hidden'}>
+          <QuickSheetView externalSearchRequest={quickSheetSearchRequest} />
+        </div>
 
-        {activeTab === 'mockexam' && (
+        <div className={activeTab === 'mockexam' ? 'block' : 'hidden'}>
           <MockExamView
             mockExamHistory={progress.mockExamHistory}
             onSaveExamResult={handleSaveExamResult}
           />
-        )}
+        </div>
       </main>
 
       {/* Clean Minimal Footer with clearance for bottom floating dock */}
@@ -339,6 +387,7 @@ export default function App() {
         theme={theme}
         onJumpToLesson={handleJumpToLesson}
         onJumpToQuizModule={(modId) => handleLaunchQuizMode('all', modId)}
+        onJumpToQuickSheet={handleJumpToQuickSheet}
       />
     </div>
   );

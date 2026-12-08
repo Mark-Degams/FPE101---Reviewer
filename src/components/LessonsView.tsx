@@ -525,7 +525,7 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
               <section
                 key={sIdx}
                 id={`lesson-sec-${sIdx}`}
-                className="space-y-3 scroll-mt-24"
+                className="space-y-3 scroll-mt-28 md:scroll-mt-24"
               >
                 <h2 className="text-lg sm:text-xl font-semibold text-slate-900 dark:text-slate-100">
                   {section.heading}

@@ -5,6 +5,7 @@ import {
   BookOpen,
   ChevronDown,
   FileQuestion,
+  FileSearch,
   HelpCircle,
   MessageSquareText,
   Search,
@@ -66,6 +67,7 @@ interface StudyHelperDockProps {
   theme: 'light' | 'dark';
   onJumpToLesson: (lessonId: string) => void;
   onJumpToQuizModule: (moduleId: ModuleId) => void;
+  onJumpToQuickSheet: (query: string) => void;
 }
 
 type DrawerTab = 'search' | 'faq';
@@ -183,6 +185,7 @@ export function StudyHelperDock({
   currentContextLabel,
   onJumpToLesson,
   onJumpToQuizModule,
+  onJumpToQuickSheet,
 }: StudyHelperDockProps) {
   const [isOpen, setIsOpen] = useState(false);
   const [drawerTab, setDrawerTab] = useState<DrawerTab>('search');
@@ -502,7 +505,7 @@ export function StudyHelperDock({
       {isOpen && (
         <div
           data-study-helper="true"
-          className="no-print fixed inset-0 z-40 flex items-end justify-center bg-slate-950/40 backdrop-blur-[2px] p-0 sm:p-4"
+          className="no-print fixed inset-0 z-50 flex items-end justify-center bg-slate-950/40 backdrop-blur-[2px] p-0 sm:p-4"
           onClick={() => setIsOpen(false)}
         >
           <section
@@ -577,23 +580,37 @@ export function StudyHelperDock({
                   </div>
 
                   {searchQuery.trim() && (
-                    <div className="flex items-center justify-between gap-2 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <span className="text-slate-500 dark:text-slate-400">
                         {searchResults.faqs.length} FAQs · {searchResults.lessons.length} lessons ·{' '}
                         {searchResults.glossary.length} terms · {searchResults.quizzes.length} drills
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const q = searchQuery.trim();
-                          setDrawerTab('faq');
-                          sendFaqMessage(q, '');
-                        }}
-                        className="text-teal-700 dark:text-teal-300 font-semibold hover:underline flex items-center gap-1"
-                      >
-                        <MessageSquareText className="w-3.5 h-3.5" />
-                        <span>Open in FAQ Chat</span>
-                      </button>
+                      <div className="flex items-center gap-3">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const q = searchQuery.trim();
+                            setIsOpen(false);
+                            onJumpToQuickSheet(q);
+                          }}
+                          className="text-teal-700 dark:text-teal-300 font-semibold hover:underline flex items-center gap-1"
+                        >
+                          <FileSearch className="w-3.5 h-3.5" />
+                          <span>Jump in Sheet</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const q = searchQuery.trim();
+                            setDrawerTab('faq');
+                            sendFaqMessage(q, '');
+                          }}
+                          className="text-teal-700 dark:text-teal-300 font-semibold hover:underline flex items-center gap-1"
+                        >
+                          <MessageSquareText className="w-3.5 h-3.5" />
+                          <span>Open in FAQ Chat</span>
+                        </button>
+                      </div>
                     </div>
                   )}
                 </div>
@@ -1181,8 +1198,8 @@ export function StudyHelperDock({
               type="text"
               value={dockInput}
               onChange={(e) => setDockInput(e.target.value)}
-              placeholder="Search textbook or ask an FAQ..."
-              aria-label="Search textbook or ask an FAQ"
+              placeholder="Search book, sheet, or FAQ..."
+              aria-label="Search book, quick sheet, or ask an FAQ"
               className="w-full min-h-[38px] sm:min-h-[40px] pl-9 pr-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-xs sm:text-sm text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-teal-500"
             />
           </div>
@@ -1197,11 +1214,30 @@ export function StudyHelperDock({
               setDrawerTab('search');
               setIsOpen(true);
             }}
-            aria-label="Search book and FAQs"
-            className="min-h-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-medium flex items-center gap-1.5 shrink-0"
+            aria-label="Book Search"
+            title="Book Search"
+            className="min-h-[38px] min-w-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 shrink-0"
           >
-            <BookOpen className="w-4 h-4 text-teal-600 dark:text-teal-400" />
+            <BookOpen className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
             <span className="hidden sm:inline">Book Search</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              const val = dockInput.trim();
+              if (val) {
+                setDockInput('');
+              }
+              setIsOpen(false);
+              onJumpToQuickSheet(val);
+            }}
+            aria-label="Sheet Search"
+            title="Sheet Search"
+            className="min-h-[38px] min-w-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs sm:text-sm font-medium flex items-center justify-center gap-1.5 shrink-0"
+          >
+            <FileSearch className="w-4 h-4 text-teal-600 dark:text-teal-400 shrink-0" />
+            <span className="hidden sm:inline">Sheet Search</span>
           </button>
 
           <button
@@ -1215,11 +1251,12 @@ export function StudyHelperDock({
                 sendFaqMessage(val, '');
               }
             }}
-            aria-label="Open FAQ Study Chat"
-            className="min-h-[38px] sm:min-h-[40px] px-3 sm:px-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center gap-1.5 shrink-0 transition-colors"
+            aria-label="FAQ Chat"
+            title="FAQ Chat"
+            className="min-h-[38px] min-w-[38px] sm:min-h-[40px] px-2.5 sm:px-3.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 shrink-0 transition-colors"
           >
-            <MessageSquareText className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-            <span>FAQ Chat</span>
+            <MessageSquareText className="w-4 h-4 shrink-0" />
+            <span className="hidden sm:inline">FAQ Chat</span>
           </button>
         </form>
       </div>
