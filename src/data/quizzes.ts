@@ -2031,6 +2031,180 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     explanation:
       'Page 167 defines Panorogonan as a group of traditional leaders (Sultan, Datu, or Bai-a labi) recognized to mediate under Taritib and Ijmah.',
   },
+  {
+    id: 'q-m3-26',
+    moduleId: 3,
+    lessonId: 'm3-l4',
+    type: 'mcq',
+    topic: 'Conflict Emergence Sequence',
+    prompt:
+      'In the concentric conflict emergence diagram on page 119, what exact inner sequence progresses outward or inward as external CAUSES feed escalation?',
+    options: [
+      'Conditions favourable to conflict → Tensions → Incident → Conflict',
+      'Incident → Stereotyping → Cultural Violence → Conflict',
+      'Prejudice → Discrimination → Oppression → Nonviolent Coercion',
+      'Attitude → Behavior → Context → Mediation',
+    ],
+    correctIndex: 0,
+    explanation:
+      'Page 119 illustrates external Causes feeding nested rings in order: Conditions favourable to conflict → Tensions → Incident → Conflict.',
+  },
+  {
+    id: 'q-m3-27',
+    moduleId: 3,
+    lessonId: 'm3-l7',
+    type: 'mcq',
+    topic: 'Mindanao Historical Timeline',
+    prompt:
+      'Which pair of pre-war colonial actions in Mindanao occurred under the American Regime (1898–1945) according to the Module 3 timeline table?',
+    options: [
+      '1636 Simuay Treaty and 1645 Sulu–Spanish Treaty',
+      '1903 Moro Province and 1913 Act No. 2254 (Agricultural Colonies)',
+      '1976 Tripoli Agreement and 1989 RA 6734',
+      '1992 National Unification Commission and 1996 Jakarta Agreement',
+    ],
+    correctIndex: 1,
+    explanation:
+      'The American Regime rows (pp. 133–134) list the 1902 Philippine Bill & Public Land Act, 1903 creation of Moro Province, 1907 Agusan Province, and 1913 Act No. 2254 establishing Agricultural Colonies.',
+  },
+  {
+    id: 'q-m4-15',
+    moduleId: 4,
+    lessonId: 'm4-l1',
+    type: 'mcq',
+    topic: 'Castro & Galace Figure 2',
+    prompt:
+      'In Castro & Galace’s (2010) Figure 2 diagram of conflict responses (p. 151), what two axes classify movements away (Avoidance), toward (Accommodation/Collaboration), and against (Competition)?',
+    options: [
+      'Physical Force vs. Emotional Control',
+      'Formal Rank vs. Expert Knowledge',
+      'Importance of Issues/Goals vs. Importance of Relationships',
+      'Short-Term Escalation vs. Long-Term Reconciliation',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Figure 2 (p. 151) plots the vertical axis ("Importance of issues, concern for goals") against the horizontal axis ("Importance of and concern for relationships").',
+  },
+  {
+    id: 'q-m4-16',
+    moduleId: 4,
+    lessonId: 'm4-l2',
+    type: 'mcq',
+    topic: 'Features & Process of Dialogue',
+    prompt:
+      'Which combination lists ALL THREE defining "Features of a Dialogue" highlighted in the visual box on page 158?',
+    options: [
+      'Winning arguments, defending assumptions, and seeking a vote',
+      'Equality/absence of coercion, listening with empathy, and opening assumptions',
+      'Rapid arbitration, binding rulings, and confidential secrecy',
+      'Coercive demands, one-way messaging, and strict debate rules',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Page 158 lists the Three (3) Features of a Dialogue as: (1) Equality and absence of coercive influences, (2) Listen with empathy, and (3) Bringing assumptions into the open.',
+  },
+  {
+    id: 'q-m4-17',
+    moduleId: 4,
+    lessonId: 'm4-l2',
+    type: 'mcq',
+    topic: 'Communication Cycle',
+    prompt:
+      'In the interactive Sender & Receiver conversation diagram (p. 156), which five actions circulate around the Message (Medium) between communicators?',
+    options: [
+      'Listen, Understand, Feedback, Ask, and Respond',
+      'Encode, Compete, Persuade, Judge, and Decide',
+      'Interrupt, Critique, Defend, Vote, and Close',
+      'Avoid, Accommodate, Compromise, Dominate, and Arbitrate',
+    ],
+    correctIndex: 0,
+    explanation:
+      'The p. 156 Communication Cycle depicts mutual Sender & Receiver nodes exchanging a Message (Medium) through five continuous actions: Listen, Understand, Feedback, Ask, and Respond.',
+  },
+  {
+    id: 'q-m5-10',
+    moduleId: 5,
+    lessonId: 'm5-l1',
+    type: 'mcq',
+    topic: 'Miall Figure 1 Transformers',
+    prompt:
+      'In Hugh Miall’s Figure 1 (p. 179), what constructive forces balance external Triggers (arms sales, diasporas, regional overspill) to push conflict systems toward transformation?',
+    options: [
+      'Unilateral military strikes and forced assimilation',
+      'Transformers operating across Track I, Track II, and Track III initiatives',
+      'Restoring pre-conflict status quo structures without reform',
+      'Eliminating local communities from global context awareness',
+    ],
+    correctIndex: 1,
+    explanation:
+      'Figure 1 places Transformers (Track I, Track II, and Track III initiatives) on the left working across Global, Regional, State/Society, and Context rings.',
+  },
+  {
+    id: 'q-da-91',
+    moduleId: 3,
+    lessonId: 'm3-l7',
+    type: 'direct',
+    topic: 'Mindanao Peace Timeline',
+    prompt:
+      'In the Mindanao timeline table (p. 134), what 1992 commission (acronym or full name) conducted nationwide peace consultations leading up to the Ramos administration’s peace process?',
+    acceptedAnswers: ['nuc', 'national unification commission'],
+    canonicalAnswer: 'NUC (National Unification Commission)',
+    explanation:
+      'The 1992 National Unification Commission (NUC) consultations laid groundwork before the 1996 Jakarta Agreement and Final Peace Agreement.',
+  },
+  {
+    id: 'q-da-92',
+    moduleId: 4,
+    lessonId: 'm4-l5',
+    type: 'direct',
+    topic: 'Traditional Mindanao Law',
+    prompt:
+      'In Module 4 Lesson 5 (p. 167), what Arabic-rooted Maranao term means "Order" or rulings and pairs with Ijmah as the Traditional/Customary Law?',
+    acceptedAnswers: ['taritib'],
+    canonicalAnswer: 'Taritib',
+    explanation:
+      'Page 167 defines Taritib (Arabic) as "Order" or rulings, paired with Ijmah ("Custom" or tradition).',
+  },
+  {
+    id: 'q-da-93',
+    moduleId: 4,
+    lessonId: 'm4-l5',
+    type: 'direct',
+    topic: 'Traditional Mindanao Law',
+    prompt:
+      'In Module 4 Lesson 5 (p. 167), what Arabic-rooted term paired with Taritib means "Custom" or tradition (collective consensus)?',
+    acceptedAnswers: ['ijmah', 'ijma'],
+    canonicalAnswer: 'Ijmah',
+    explanation:
+      'Page 167 defines Ijmah (Arabic) as "Custom" or tradition, forming customary law alongside Taritib.',
+  },
+  {
+    id: 'q-da-94',
+    moduleId: 3,
+    lessonId: 'm3-l7',
+    type: 'direct',
+    topic: 'American Regime Land Law',
+    prompt:
+      'What 1913 American colonial legislative act (Act No.) cited in the Mindanao conflict table (p. 133) formally established Agricultural Colonies in Mindanao?',
+    acceptedAnswers: ['act no. 2254', 'act 2254', '2254', 'act no 2254'],
+    canonicalAnswer: 'Act No. 2254 (1913)',
+    explanation:
+      'Act No. 2254 (1913) created Agricultural Colonies accelerating Christian settler migration onto Mindanao lands.',
+  },
+  {
+    id: 'q-da-95',
+    moduleId: 4,
+    lessonId: 'm4-l4',
+    type: 'direct',
+    topic: 'Mediation & ADR Entry Step',
+    prompt:
+      'Both the top node of the Mediation Road Map diagram (p. 164) and Step a of Traditional Mindanao Conflict Resolution (p. 167) begin with what two-word analytical step?',
+    acceptedAnswers: ['conflict mapping'],
+    canonicalAnswer: 'Conflict Mapping',
+    explanation:
+      'Conflict Mapping sits at the top of the Mediation Road Map cycle (guiding Pre-Mediation) and serves as Step a in Traditional Mindanao Conflict Resolution.',
+  },
 ];
+
 
 
