@@ -19,6 +19,13 @@ export const MODULE_4_LESSONS: Lesson[] = [
     diagramId: 'thomas-kilmann',
     diagramCaption:
       'Thomas-Kilmann Conflict Mode grid plotting Assertiveness (concern for goals) against Cooperativeness (concern for relationships).',
+    extraDiagrams: [
+      {
+        diagramId: 'castro-galace-axes',
+        caption:
+          'Figure 2 (Castro & Galace, 2010 — p. 151): Conflict styles plotted by Importance of issues / concern for goals vs. Importance of and concern for relationships.',
+      },
+    ],
     sections: [
       {
         heading: 'Two Complementary Models: Thomas-Kilmann (1974) & Castro-Galace (2010)',
@@ -99,13 +106,20 @@ export const MODULE_4_LESSONS: Lesson[] = [
       'Communication (from Latin communicare, "sharing") transforms conflict when speakers use clear, concrete "I" messages, state wishes rather than coercive demands, and enter genuine dialogue marked by openness, silence, position, tension, and patience.',
     diagramId: 'communication-dialogue',
     diagramCaption:
-      'Nine-element communication loop paired with Schilling’s six rules and the dispositions required for genuine dialogue.',
+      'Communication: A Conversation cycle (p. 156) showing mutual Sender & Receiver actions: Listen, Understand, Feedback, Ask, and Respond across Message (Medium).',
+    extraDiagrams: [
+      {
+        diagramId: 'three-steps-dialogue',
+        caption:
+          'Three (3) Steps to Dialogue infographic alongside the 3 Features and 7-Step Process of Dialogue in Peacebuilding (p. 158).',
+      },
+    ],
     sections: [
       {
         heading: 'Nature & Nine Elements of Communication',
         paragraphs: [
           'Derived from the Latin communicare ("sharing"), communication is the sharing of knowledge, needs, feelings, values, thoughts, perceptions, ideas, opinions, and interests. McCormack (2014) defines it as sharing and conveying messages across channels, contexts, media, and cultures using spoken words, written words, and nonverbal actions—to accomplish tasks, express emotions, build relationships, motivate, or make informed decisions.',
-          'Every communicative exchange involves nine elements: (1) Speaker, (2) Message, (3) Encoding, (4) Channel/Medium, (5) Decoding, (6) Receiver, (7) Feedback, (8) Context, and (9) Barrier.',
+          'Every communicative exchange involves nine elements: (1) Speaker, (2) Message, (3) Encoding, (4) Channel/Medium, (5) Decoding, (6) Receiver, (7) Feedback, (8) Context, and (9) Barrier. As illustrated in the conversation cycle (p. 156), both parties simultaneously act as Sender and Receiver—continuously practicing five core behaviors: Listen, Understand, Feedback, Ask, and Respond.',
         ],
       },
       {
@@ -123,7 +137,7 @@ export const MODULE_4_LESSONS: Lesson[] = [
         ],
       },
       {
-        heading: 'Dialogue: Purpose, Failure Points & Essential Dispositions',
+        heading: 'Dialogue: Failure Points, Dispositions & Qualities',
         paragraphs: [
           'Dialogue is a genuine conversation seeking to increase communication and build trust between people with different experiences and views. Unlike adversarial debate, dialogue pursues a whole-systems view of an issue, moves beyond polarization to discover shared meaning and aligned action, and fosters shared leadership.',
         ],
@@ -138,22 +152,62 @@ export const MODULE_4_LESSONS: Lesson[] = [
           ],
         },
       },
+      {
+        heading: 'Three Features of a Dialogue & Debate vs. Dialogue Comparison (p. 158)',
+        paragraphs: [
+          'Module 4 highlights three defining features of authentic dialogue before contrasting dialogue directly against competitive debate:',
+        ],
+        bullets: [
+          'Feature 1: Equality and absence of coercive influences.',
+          'Feature 2: Listen with empathy.',
+          'Feature 3: Bringing assumptions into the open.',
+        ],
+        table: {
+          title: 'Some Differences between Debate and Dialogue (p. 158)',
+          headers: ['Debate', 'Dialogue'],
+          rows: [
+            ['There is a right answer and you have it.', 'Many people have pieces of the answer and together they can craft a solution.'],
+            ['Combative: the other side is wrong', 'Collaborative: work together towards a common understanding'],
+            ['About winning', 'About exploring common ground'],
+            ['Listening to find flaws and counterarguments', 'Listening to understand'],
+            ['Defending assumptions as truths', 'Revealing assumptions for reevaluation'],
+            ['Critiquing the other side’s position', 'Re-examine all position'],
+            ['Defending one’s own view against all others', 'Admitting that other’s thinking can improve one’s own'],
+            ['Searching for flaws and weakness', 'Searching for strengths and values in other’s position'],
+            ['Seeking a vote or ratification of one’s position', 'Discovering options, not seeking closures'],
+          ],
+        },
+      },
+      {
+        heading: 'Three (3) Steps to Dialogue & Seven-Step Peacebuilding Process (p. 158)',
+        paragraphs: [
+          'The visual infographic and checklist on page 158 map how peacebuilders move from self-clarity into joint action:',
+        ],
+        bullets: [
+          'Step 1 — Know Where You Stand: Clarify Vision, Goals/Purpose, Values, and Analyze the situation.',
+          'Step 2 — Meet the Other: Engage in Dialogue, Data gathering, Explore interests, Breaking of stereotypes, and Joint action.',
+          'Step 3 — See What We Can Do Together: Generate and explore options, Problem-solving, and Joint action.',
+          'The Process of Dialogue in Peacebuilding (7 Steps): (1) Provide a safe place · (2) Agree to the objective of the dialogue · (3) Build the capacity to communicate · (4) Focus on the relationship even as the issue is discussed · (5) Be committed and true to your disposition · (6) Be prepared to change because of the dialogue · (7) No hidden agenda.',
+        ],
+      },
     ],
     concreteExamples: [
       'Transforming Accusation into an "I" Message + Wish: Instead of "You never help with project reports, you’re lazy!" (Demand/You-blame), say "I feel overwhelmed carrying the final edit alone, and I wish we could split sections evenly by Thursday."',
+      'Debate vs. Dialogue in Class: A debater listens solely to spot flaws and score a vote; a dialogue partner listens to understand, reveals assumptions for reevaluation, and searches for strengths in the other view.',
     ],
     examTraps: [
       'A good party in dialogue must possess BOTH Silence (to listen well) AND Position (knowing where you stand)—dialogue is not spineless agreement.',
       '"Tension" in dialogue qualities is positive ("to seek the truth"), not destructive hostility.',
+      'In Debate vs. Dialogue: Debate seeks "a vote or ratification of one’s position" and assumes one side has the right answer; Dialogue focuses on "discovering options, not seeking closures."',
     ],
     examFocus: [
-      'Latin root: communicare ("sharing"). Know all 9 elements of communication.',
-      'Memorize Schilling’s 6 rules, the 4 reasons dialogue fails, the 6 dispositions (Openness, Respect, Wonder, Understanding, Humility, Love), and the 4 qualities (Silence, Position, Tension, Patience).',
+      'Latin root: communicare ("sharing"). Know all 9 elements of communication + 5 conversation cycle actions (Listen, Understand, Feedback, Ask, Respond).',
+      'Memorize Schilling’s 6 rules, the 3 Features of Dialogue, Debate vs. Dialogue (9 pairs), the 3 Steps to Dialogue, and all 7 steps of the Process of Dialogue in Peacebuilding.',
     ],
     keyTakeaways: [
       'Effective conflict communication relies on clarity, concreteness, "I" messages, respect, timing, and wishes over demands.',
-      'Dialogue builds trust and whole-systems understanding beyond polarization.',
-      'Dialogue fails when disposition, timing, partner selection, or preparation is missing.',
+      'Dialogue differs sharply from Debate by combining equality, empathy, open assumptions, and collaborative option discovery.',
+      'Structured peacebuilding dialogue moves from Know Where You Stand → Meet the Other → See What We Can Do Together, guided by 7 process safeguards.',
     ],
     references: [
       'Schilling, K. (2012); Castro & Galace (2010); CRC (1998) Panagtagbo sa Kalinaw; Garber (2008); US Embassy & CPCS MSU-Marawi Lectures (2018).',
@@ -332,11 +386,14 @@ export const MODULE_4_LESSONS: Lesson[] = [
       'Traditional Mindanao Rido resolution pathway uniting Salsilah kinship tracing, elder settlement, Kandori covenant, and Hiyas healing.',
     sections: [
       {
-        heading: 'A. Customary Settlement Process for Clan Conflicts & Rido',
+        heading: 'A. Taritib and Ijmah: Definitions & Customary Settlement Steps (a–h)',
         paragraphs: [
-          'In Mindanao—particularly within Maranao and Bangsamoro communities—Rido (protracted retaliatory feuds between clans over land, politics, killings, or wounded maratabat/honor) cannot be healed solely through distant state courts. Guided by customary laws (Taritib and Ijmah) and respected traditional/religious leaders, communities follow structured restorative steps culminating in public celebration and material/relational healing:',
+          'Alternative Dispute Resolution (ADR) covers a wide range of processes encouraging nonviolent dispute resolution outside the traditional court system—often with the Philippine army or local officials serving alongside the settling party. Within Meranaw (Maranao) and Bangsamoro communities, protracted clan feuds (Rido) are settled through Taritib and Ijmah (customary law) alongside Katotonganaya (kinship ties):',
+          '1. Some Definitions (p. 167): (a) Taritib is an Arabic term meaning Order or rulings; (b) Ijmah is an Arabic term meaning Custom or tradition; (c) Combined, they mean Customary Law using the traditional rulings or order in society; (d) Taritib and Ijmah resolve conflict through consensus among Groups—either a Group of Ulama (Islamic religious scholars) or a group of traditional leaders (Panorogonan—such as a Sultan, Datu, or Bai-a labi).',
         ],
         bullets: [
+          'Step a — Conflict Mapping: Determination of the causes of conflict, actors in the conflict, type of conflicts, issues in the conflict, and stages in the conflict.',
+          'Step b — Identification & Appointment of the Mediator / Arbitrator / Conciliator / Negotiator: Normally a common very close relative who is most respected by both families of the conflicting parties (either an Ulama or Traditional Leader).',
           'Step c — Determination of Process: Mutually agreeing on the exact combination of negotiation, mediation, arbitration, or conciliation acceptable to both families.',
           'Step d — Setting of Counselling Procedures: Conducting structured counseling and cooling-off guidance for both conflicting parties and their extended families.',
           'Step e — Setting of Agreements’ Points: Defining clear, binding settlement terms agreed upon by both parties and their clans.',
@@ -366,20 +423,22 @@ export const MODULE_4_LESSONS: Lesson[] = [
       },
     ],
     concreteExamples: [
-      'After a fatal land dispute sparks Rido between two Lanao families, elders trace their Salsilah back four generations to a common ancestor, negotiate Hiyas compensation alongside mutual forgiveness, and host a municipal Kandori witnessed by the mayor and elders.',
+      'After a fatal land dispute sparks Rido between two Lanao families, a Panorogonan elder or Ulama begins with Conflict Mapping (Step a), steps forward as the respected common relative-mediator (Step b), traces their Salsilah back four generations, negotiates Hiyas compensation alongside mutual forgiveness, and hosts a municipal Kandori witnessed by LGU leaders and military officials.',
     ],
     examTraps: [
       'Do NOT confuse Kandori (the public thanksgiving covenant feast witnessed by LGU/military/families) with Hiyas (blood money paid during healing).',
       'Katotonganaya includes BOTH affinity (marriage) AND consanguinity (blood)—not blood alone.',
+      'Settlement begins with Step a (Conflict Mapping) and Step b (appointing a respected close relative — Ulama or Traditional Leader / Panorogonan) BEFORE Step c (Determination of Process).',
     ],
     examFocus: [
+      'Memorize Taritib (Arabic: Order or rulings), Ijmah (Arabic: Custom or tradition), and Panorogonan (group of traditional leaders: Sultan, Datu, or Bai-a labi).',
       'Memorize all 4 Salsilah vocabulary terms: Salsilah (lineage/pedigree), Katotonganaya (relatives by affinity/consanguinity), Kapakatotompoktompok (relationship), Bangsa (nationhood).',
-      'Memorize steps c–h of settlement (Determination of process → Counseling → Agreement points → Schedule → Kandori → Hiyas & intermarriage in Rido).',
+      'Memorize the full sequence Steps a–h (Conflict Mapping → Appoint Mediator → Process → Counseling → Agreement points → Schedule → Kandori → Hiyas & intermarriage in Rido).',
     ],
     keyTakeaways: [
-      'Traditional Mindanao peacebuilding treats conflict as a clan and community rupture requiring public, restorative healing.',
+      'Traditional Mindanao peacebuilding operates outside formal courts through Taritib (customary order) and Ijmah (consensus) led by Ulama or Panorogonan elders.',
       'Salsilah uses respected shared relatives and genealogy to appeal to common blood and identity.',
-      'Kandori provides public communal accountability while Hiyas and intermarriage heal fatal Rido grievances.',
+      'Full resolution progresses from Conflict Mapping (Step a) through Kandori public covenant (Step g) to Hiyas and intermarriage (Step h).',
     ],
     references: [
       'MSU FPE 101 Course Module (pp. 167–169); Muslim, M. (2004, 2007); Nario-Galace (2006).',

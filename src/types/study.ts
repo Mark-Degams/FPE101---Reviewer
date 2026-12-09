@@ -11,6 +11,7 @@ export type NavTab =
 
 export type DiagramId =
   | 'conflict-emergence'
+  | 'causes-emergence-spiral'
   | 'conflict-vs-violence'
   | 'levels-and-power'
   | 'oppression-and-nonviolence'
@@ -20,11 +21,14 @@ export type DiagramId =
   | 'violence-triangle'
   | 'extremism-drivers'
   | 'thomas-kilmann'
+  | 'castro-galace-axes'
   | 'communication-dialogue'
+  | 'three-steps-dialogue'
   | 'active-listening'
   | 'mediation-roadmap'
   | 'traditional-mindanao-adr'
   | 'lederach-transformation'
+  | 'miall-expanded-triangle'
   | 'healing-spiral'
   | 'humility-closure';
 
@@ -41,6 +45,11 @@ export interface LessonSection {
   table?: ComparisonTable;
 }
 
+export interface ExtraDiagram {
+  diagramId: DiagramId;
+  caption: string;
+}
+
 export interface Lesson {
   id: string;
   moduleId: ModuleId;
@@ -53,6 +62,7 @@ export interface Lesson {
   summaryLead: string;
   diagramId: DiagramId;
   diagramCaption: string;
+  extraDiagrams?: ExtraDiagram[];
   sections: LessonSection[];
   concreteExamples: string[];
   examTraps: string[];

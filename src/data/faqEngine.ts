@@ -329,10 +329,10 @@ export const FPE_FAQS: FaqEntry[] = [
     id: 'faq-m4-dialogue-mechanics',
     moduleId: 4,
     lessonId: 'm4-l2',
-    question: 'Why does Dialogue fail, and what are the 6 Dispositions and 4 Qualities of a good party?',
-    keywords: ['dialogue', 'why dialogue fails', 'dispositions of dialogue', 'qualities of dialogue', 'silence position tension patience'],
+    question: 'What are the 3 Features, Debate vs. Dialogue differences, 3 Steps to Dialogue, Dispositions, and 4 Qualities?',
+    keywords: ['dialogue', 'why dialogue fails', 'dispositions of dialogue', 'qualities of dialogue', 'silence position tension patience', 'debate vs dialogue', 'three steps to dialogue', 'process of dialogue in peacebuilding'],
     answer:
-      'Dialogue seeks whole-systems understanding and trust beyond adversarial debate.\n- **4 Reasons Dialogue Fails:** Lack of right disposition, wrong timing, wrong partner, lack of preparation.\n- **6 Dispositions:** Openness, Respect, Wonder, Understanding, Humility, Love.\n- **4 Qualities of a Good Party:** **Silence** (to listen well), **Position** (knowing where you stand), **Tension** (seeking the truth), and **Patience** (preparing for the long wait).',
+      'Dialogue seeks whole-systems understanding and trust beyond adversarial debate.\n- **3 Features of a Dialogue (p. 158):** (1) Equality & absence of coercion; (2) Listen with empathy; (3) Bringing assumptions into the open.\n- **Debate vs. Dialogue:** Debate assumes one right answer, listens to find flaws, defends assumptions, and seeks a vote/ratification; Dialogue works collaboratively toward common ground, reveals assumptions, searches for strengths, and discovers options.\n- **3 Steps to Dialogue:** **1. Know Where You Stand** (Vision, Goals, Values, Analyze situation) → **2. Meet the Other** (Dialogue, Interests, Break stereotypes, Joint action) → **3. See What We Can Do Together** (Explore options, Problem-solving, Joint action), guided by **7 Peacebuilding Steps** (safe place, agreed objective, capacity, relationship focus, true disposition, openness to change, no hidden agenda).\n- **4 Failures / 6 Dispositions / 4 Qualities:** Fails from wrong disposition, time, partner, or preparation. Dispositions: Openness, Respect, Wonder, Understanding, Humility, Love. Qualities: **Silence**, **Position**, **Tension**, and **Patience**.',
     examTip: 'Exam trap: Dialogue requires BOTH Silence (listening) AND Position (knowing where you stand)—not weak submission.',
   },
   {
@@ -379,11 +379,11 @@ export const FPE_FAQS: FaqEntry[] = [
     id: 'faq-m4-mindanao-rido',
     moduleId: 4,
     lessonId: 'm4-l5',
-    question: 'What is Rido, and what are steps c–h in Traditional Mindanao Conflict Resolution (Kandori & Hiyas)?',
-    keywords: ['rido', 'kandori', 'hiyas', 'diyat', 'blood money', 'intermarriage', 'taritib', 'ijmah', 'settlement steps'],
+    question: 'What is Rido, Taritib & Ijmah, Panorogonan, and Steps a–h in Traditional Mindanao Conflict Resolution?',
+    keywords: ['rido', 'kandori', 'hiyas', 'diyat', 'blood money', 'intermarriage', 'taritib', 'ijmah', 'ulama', 'panorogonan', 'sultan datu', 'settlement steps'],
     answer:
-      '**Rido** refers to protracted, retaliatory clan feuds over land, politics, killings, or wounded **maratabat** (honor). Guided by customary laws (**Taritib** and **Ijmah**), steps **c–h** proceed through:\n- **c.** Determination of process (negotiation/mediation/arbitration/conciliation).\n- **d.** Counseling procedures.\n- **e.** Setting clear agreement points.\n- **f.** Settlement timetable.\n- **g. Kandori:** Grand public thanksgiving feast witnessed by LGU leaders, military, and both families.\n- **h. Healing & Transformation:** Paying **Hiyas** (blood money / Diyat) and arranged intermarriages turning enemies into kin.',
-    examTip: 'Do NOT confuse Kandori (public celebration feast) with Hiyas (blood money compensation).',
+      '**Rido** refers to protracted retaliatory clan feuds over land, politics, killings, or wounded **maratabat** (honor). Guided by customary law—**Taritib** (Arabic: *Order* or rulings) and **Ijmah** (Arabic: *Custom* or tradition)—the full resolution sequence runs **Steps a–h**:\n- **a. Conflict Mapping.**\n- **b. Appointing a Mediator:** Respected common close relative, **Ulama** (religious scholar), or **Panorogonan** (traditional leaders: *Sultan*, *Datu*, or *Bai-a labi*).\n- **c.** Determination of process (negotiation/mediation/arbitration/conciliation).\n- **d.** Counseling procedures.\n- **e.** Agreement points.\n- **f.** Schedule of settlement.\n- **g. Kandori:** Grand public thanksgiving feast witnessed by LGU leaders, military/Philippine Army, elders, and both clans.\n- **h. Healing & Transformation:** Paying **Hiyas** (blood money / Diyat) and arranged intermarriages turning enemies into kin.',
+    examTip: 'Remember Steps a (Conflict Mapping) and b (Ulama / Panorogonan mediator) come BEFORE Step c! Do NOT confuse Kandori (feast) with Hiyas (blood money).',
   },
   {
     id: 'faq-m4-salsilah-terms',
@@ -433,11 +433,11 @@ export const FPE_FAQS: FaqEntry[] = [
     id: 'faq-m5-hugh-miall',
     moduleId: 5,
     lessonId: 'm5-l1',
-    question: 'What are Hugh Miall’s Expanded Triangle and Five Transformers of Conflict?',
-    keywords: ['hugh miall', 'five transformers', 'context structure actor issue personal', 'expanded triangle', 'memory relation'],
+    question: 'What are Hugh Miall’s Expanded Triangle, Figure 1 (Triggers & Tracks I–III), and Five Transformers?',
+    keywords: ['hugh miall', 'five transformers', 'context structure actor issue personal', 'expanded triangle', 'memory relation', 'arms sales diasporas', 'track i track ii track iii'],
     answer:
-      '**Hugh Miall (2004)** expands Galtung’s ABC triangle: Contradiction → **Context**, Attitude → **Memory**, Behavior → **Relation**.\n**Five Transformers (with timescales):**\n- **1. Context Transformations** *(Global/Regional · Long-term)*: International/regional political-economic shifts.\n- **2. Structure Transformations** *(State/Society · Long-term)*: Asymmetric to symmetric power; ending "markets of violence."\n- **3. Actor Transformations** *(Parties/Elites · Rapid)*: Leadership, goal, or constituency shifts.\n- **4. Issue Transformations** *(Parties/Elites · Rapid)*: Transcending, de-linking, or re-linking issues.\n- **5. Personal / Elite Transformations** *(Individual · Rapid)*: Changes of heart, perspective, will, and conciliation.',
-    examTip: 'Long-term = Context & Structure; Rapid/Sequential = Actor, Issue, and Personal/Elite.',
+      '**Hugh Miall (2004)** expands Galtung’s ABC triangle (Contradiction → **Context**, Attitude → **Memory**, Behavior → **Relation**) inside nested **Global → Regional → State/Society → Context** (*development, governance, institutions, culture, communities*) rings (Figure 1, p. 179), acted on by **Transformers (Track I, II, III initiatives)** vs. **Triggers (arms sales, diasporas, overspill of regional conflicts)**:\n- **1. Context Transformations** *(Global/Regional · Long-term)*: International/regional political-economic shifts.\n- **2. Structure Transformations** *(State/Society · Long-term)*: Asymmetric to symmetric power; ending "markets of violence."\n- **3. Actor Transformations** *(Parties/Elites · Rapid)*: Leadership, goal, constituency, or changing-actor shifts.\n- **4. Issue Transformations** *(Parties/Elites · Rapid)*: Transcending, de-linking, or re-linking issues.\n- **5. Personal / Elite Transformations** *(Individual · Rapid)*: Changes of heart, perspective, will, and gestures of conciliation.',
+    examTip: 'Long-term = Context & Structure; Rapid/Sequential = Actor, Issue, and Personal/Elite. Destabilizing Triggers in Figure 1 = arms sales, diasporas, and regional overspill.',
   },
   {
     id: 'faq-m5-healing-tracks',
@@ -523,7 +523,7 @@ function splitSentences(paragraph: string): string[] {
   return parts.length > 0 ? parts : [paragraph];
 }
 
-// Build an in-memory extractive index once across all 17 lessons & 66 glossary items
+// Build an in-memory extractive index once across all 17 lessons & glossary items
 const REVIEWER_INDEX: ExtractedChunk[] = (() => {
   const chunks: ExtractedChunk[] = [];
 

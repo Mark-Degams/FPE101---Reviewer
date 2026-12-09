@@ -362,7 +362,10 @@ export default function App() {
         </div>
 
         <div className={activeTab === 'quicksheet' ? 'block' : 'hidden'}>
-          <QuickSheetView externalSearchRequest={quickSheetSearchRequest} />
+          <QuickSheetView
+            externalSearchRequest={quickSheetSearchRequest}
+            onJumpToLesson={handleJumpToLesson}
+          />
         </div>
 
         <div className={activeTab === 'mockexam' ? 'block' : 'hidden'}>

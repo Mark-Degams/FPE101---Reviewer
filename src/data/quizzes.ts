@@ -1920,5 +1920,117 @@ export const QUIZ_QUESTIONS: QuizQuestion[] = [
     explanation:
       'Module 5 Lesson 3 defines Closure as literally "the end" of conflict, welcoming relational renewal and a better self.',
   },
+  {
+    id: 'q-m3-25',
+    moduleId: 3,
+    lessonId: 'm3-l6',
+    type: 'mcq',
+    topic: 'Conflict Tree Visual Sample',
+    prompt:
+      'In the sample Conflict Tree diagram on page 130 of the module, what issue sits on the TRUNK as the Core Problem fed by roots such as "Unjust Law" and "Corrupt political leaders"?',
+    options: [
+      'Violent Extremism',
+      'ETHNIC ALIENATION',
+      'Religious Intolerance',
+      'Cultural Imperialism',
+    ],
+    correctIndex: 1,
+    explanation:
+      'The Module 3 Lesson 6 Conflict Tree illustration (p. 130) places ETHNIC ALIENATION on the Trunk (Core Problem), growing from roots like Corrupt political leaders, Unequal development, and Unjust Law, and producing effects such as fear, unfair representation, looting, hatred & suspicion, and killing.',
+  },
+  {
+    id: 'q-m4-13',
+    moduleId: 4,
+    lessonId: 'm4-l2',
+    type: 'mcq',
+    topic: 'Debate vs. Dialogue',
+    prompt:
+      'According to the Debate vs. Dialogue comparison table on page 158, how does Dialogue differ from Debate when listening to another party?',
+    options: [
+      'Dialogue listens to spot flaws, whereas debate seeks mutual ground',
+      'Dialogue seeks a majority vote, whereas debate avoids taking stands',
+      'Dialogue defends fixed truths, whereas debate asks open questions',
+      'Dialogue listens to understand, whereas debate listens to find flaws',
+    ],
+    correctIndex: 3,
+    explanation:
+      'Page 158 contrasts Debate ("listening to find flaws and counterarguments," "seeking a vote or ratification") with Dialogue ("listening to understand," "revealing assumptions for reevaluation," and "discovering options, not seeking closures").',
+  },
+  {
+    id: 'q-m4-14',
+    moduleId: 4,
+    lessonId: 'm4-l5',
+    type: 'mcq',
+    topic: 'Traditional Mindanao ADR',
+    prompt:
+      'In Steps a–h of Traditional Mindanao Conflict Resolution (Taritib and Ijmah), what two steps occur FIRST before determining the settlement process (Step c)?',
+    options: [
+      'a. Kandori feast and b. Payment of Hiyas',
+      'a. Counseling and b. Writing of Agreement',
+      'a. Conflict Mapping and b. Appointing a Mediator',
+      'a. Court Filing and b. Plebiscite Ratification',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Pages 167–168 specify Step a (Conflict Mapping) and Step b (Identification/appointment of Mediator—respected common close relative, Ulama, or Panorogonan) before Step c (Determination of Process).',
+  },
+  {
+    id: 'q-m5-9',
+    moduleId: 5,
+    lessonId: 'm5-l1',
+    type: 'mcq',
+    topic: 'Miall Figure 1 Diagram',
+    prompt:
+      'In Hugh Miall’s Conflict Transformation diagram (Figure 1, p. 179), which three destabilizing forces act as external TRIGGERS pushing the conflict system toward escalation?',
+    options: [
+      'Track I, Track II, and Track III peace initiatives',
+      'Development, governance, and local cultural institutions',
+      'Arms sales, diasporas, and regional conflict overspill',
+      'Individual changes of heart, will, and perspective',
+    ],
+    correctIndex: 2,
+    explanation:
+      'Figure 1 (p. 179) places arms sales, diasporas, and overspill of regional conflicts on the right as external Triggers, balanced on the left by Track I, Track II, and Track III Transformers.',
+  },
+  {
+    id: 'q-da-88',
+    moduleId: 3,
+    lessonId: 'm3-l7',
+    type: 'direct',
+    topic: 'Mindanao Historical Treaties',
+    prompt:
+      'In the Mindanao historical conflict table (p. 133), what December 10, 1898 treaty ceded sovereignty of the Philippines (including Moroland) from Spain to the United States?',
+    acceptedAnswers: ['treaty of paris', '1898 treaty of paris'],
+    canonicalAnswer: 'Treaty of Paris (December 10, 1898)',
+    explanation:
+      'The December 10, 1898 Treaty of Paris transferred Philippine sovereignty from Spain to the United States, ushering in the American colonial regime in Mindanao.',
+  },
+  {
+    id: 'q-da-89',
+    moduleId: 4,
+    lessonId: 'm4-l2',
+    type: 'direct',
+    topic: 'Three Steps to Dialogue',
+    prompt:
+      'Name the FIRST step of the "Three (3) Steps to Dialogue" infographic (p. 158) before "Meet the Other" and "See What We Can Do Together."',
+    acceptedAnswers: ['know where you stand', '1. know where you stand'],
+    canonicalAnswer: 'Know Where You Stand',
+    explanation:
+      'Page 158 maps the Three Steps to Dialogue as: (1) Know Where You Stand (Vision, Goals, Values, Situation) → (2) Meet the Other → (3) See What We Can Do Together.',
+  },
+  {
+    id: 'q-da-90',
+    moduleId: 4,
+    lessonId: 'm4-l5',
+    type: 'direct',
+    topic: 'Traditional Mindanao Leaders',
+    prompt:
+      'In Taritib and Ijmah conflict resolution (p. 167), what Maranao term refers to a group of traditional leaders (such as Sultan, Datu, or Bai-a labi) who may act as mediator alongside an Ulama?',
+    acceptedAnswers: ['panorogonan'],
+    canonicalAnswer: 'Panorogonan',
+    explanation:
+      'Page 167 defines Panorogonan as a group of traditional leaders (Sultan, Datu, or Bai-a labi) recognized to mediate under Taritib and Ijmah.',
+  },
 ];
+
 

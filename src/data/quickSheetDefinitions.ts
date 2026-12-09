@@ -16,17 +16,26 @@ export interface QuickDefinitionEntry {
 export interface QuickSheetGroup {
   id: string;
   moduleId: 3 | 4 | 5;
-  title: string;
+  lessonId: string;
+  lessonNumber: number;
+  lessonTitle: string;
+  title?: string;
   subtitle: string;
   entries: QuickDefinitionEntry[];
 }
 
 export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
+  // =========================================================================
+  // MODULE 3 (9 LESSONS)
+  // =========================================================================
   {
-    id: 'qs-m3-foundations',
+    id: 'qs-m3-l1',
     moduleId: 3,
-    title: 'Module 3 · Core Concepts, Theorists, Levels & Power',
-    subtitle: 'Definitions of conflict, violence, conflict levels, inner dilemmas, and interpersonal power bases.',
+    lessonId: 'm3-l1',
+    lessonNumber: 1,
+    lessonTitle: 'Concept of Conflict',
+    title: 'Module 3 · Lesson 1 — Concept of Conflict',
+    subtitle: 'Etymology (Latin conflictus) and the seven classic scholar definitions of conflict (pp. 106–111).',
     entries: [
       {
         id: 'm3-conflict',
@@ -79,6 +88,16 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    id: 'qs-m3-l2',
+    moduleId: 3,
+    lessonId: 'm3-l2',
+    lessonNumber: 2,
+    lessonTitle: 'Conflict vs. Violence',
+    subtitle: 'Distinguishing neutral conflict ("Creation With") from violence ("Power Over") and Campbell’s 10 benefits (pp. 112–115).',
+    entries: [
       {
         id: 'm3-constructive-vs-violence',
         word: 'Constructive Conflict vs. Violence',
@@ -102,7 +121,7 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
       },
       {
         id: 'm3-differentiation',
-        word: 'Differentiation (Sherrie Campbell)',
+        word: 'Differentiation & 10 Benefits of Conflict (Sherrie Campbell)',
         meaning:
           'The capacity to speak our truth and perspective clearly while staying engaged with those who disagree—the foundation of emotional health and successful communication.',
         shortMeaning: 'Speaking your truth clearly while staying engaged with those who disagree.',
@@ -159,6 +178,16 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    id: 'qs-m3-l3',
+    moduleId: 3,
+    lessonId: 'm3-l3',
+    lessonNumber: 3,
+    lessonTitle: 'Levels of Conflict & Interpersonal Power',
+    subtitle: 'Four social levels of conflict, intrapersonal motivational dilemmas, and five bases of interpersonal power (pp. 116–118).',
+    entries: [
       {
         id: 'm3-levels',
         word: 'Four Levels of Conflict',
@@ -246,18 +275,26 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
     ],
   },
   {
-    id: 'qs-m3-causes-tools',
+    id: 'qs-m3-l4',
     moduleId: 3,
-    title: 'Module 3 · Causes of Conflict, Oppression, Nonviolence & Analysis Tools',
-    subtitle: 'Personal/structural causes, prejudice, discrimination, oppression, Gene Sharp, UNESCO tolerance, ABC, and Conflict Tree.',
+    lessonId: 'm3-l4',
+    lessonNumber: 4,
+    lessonTitle: 'Causes of Conflict & Nonviolent Action',
+    subtitle: 'Personal/structural causes, emergence sequence, stereotypes, prejudice, oppression, Gene Sharp, and UNESCO tolerance (pp. 119–127).',
     entries: [
       {
         id: 'm3-dimensions',
-        word: 'Personal vs. Structural Dimensions of Conflict',
+        word: 'Personal vs. Structural Dimensions & Emergence Cycle',
         meaning:
-          'Personal issues involve inner identity and unmet needs, while structural issues stem from systemic inequities in society.',
-        shortMeaning: 'Inner identity/needs vs. systemic social inequities.',
+          'Personal issues involve inner identity and unmet needs, while structural issues stem from systemic inequities in society; the p. 119 concentric diagram shows CAUSES driving Conditions favourable to conflict → Tensions → Incident → Conflict.',
+        shortMeaning: 'Inner identity/needs vs. unjust structures; Causes → Conditions → Tensions → Incident → Conflict.',
         subItems: [
+          {
+            word: 'Concentric Emergence Sequence (p. 119)',
+            meaning:
+              'External droplet CAUSES feed four nested rings culminating in visible eruption: Conditions favourable to conflict → Tensions → Incident → Conflict.',
+            shortMeaning: 'Causes → Conditions favourable to conflict → Tensions → Incident → Conflict.',
+          },
           {
             word: 'Personal Dimension',
             meaning:
@@ -273,8 +310,8 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
           {
             word: 'Structural Dimension',
             meaning:
-              'Rooted in unjust national laws, poverty, and exclusion requiring grassroots civic action; unfolds as: Underlying Conditions → Growing Tensions → Conflict Incident.',
-            shortMeaning: 'Unjust systems; escalates Conditions → Tensions → Incident.',
+              'Rooted in unjust national laws, poverty, and exclusion requiring grassroots civic action; unfolds across underlying conditions, growing tensions, and a triggering incident.',
+            shortMeaning: 'Unjust systems requiring structural and grassroots transformation.',
           },
         ],
       },
@@ -486,55 +523,82 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    id: 'qs-m3-l5',
+    moduleId: 3,
+    lessonId: 'm3-l5',
+    lessonNumber: 5,
+    lessonTitle: 'ABC of Conflict',
+    subtitle: 'Johan Galtung’s bidirectional Attitude–Behavior–Context triangle and 3 evaluation questions (pp. 128–129).',
+    entries: [
       {
         id: 'm3-abc',
         word: 'ABC Conflict Triangle (Galtung)',
         meaning:
-          'Analytical tool mapping three interacting conflict elements for each actor, paired with 3 evaluation questions (Behavior Impact, Attitude Perception, Context Improvement).',
-        shortMeaning: 'Maps Attitude, Behavior, and Context for each actor.',
+          'Analytical tool mapping three mutually reinforcing elements for each actor with bidirectional arrows, paired with 3 evaluation questions (Behavior Impact, Attitude Perception, Context Improvement).',
+        shortMeaning: 'Maps Attitude, Behavior, and Context bidirectionally for each actor.',
         subItems: [
           {
             word: 'A — Attitude',
-            meaning: 'Internal perceptions, fears, historical grievances, negative stereotypes, or hatred.',
-            shortMeaning: 'Internal feelings, fears, and stereotypes.',
+            meaning:
+              'Internal perceptions, feelings, fears, historical grievances, negative stereotypes, or hatred (e.g., negative stereotypes, feeling "other" side is aggressive).',
+            shortMeaning: 'Internal feelings, fears, and negative stereotypes.',
           },
           {
             word: 'B — Behavior',
-            meaning: 'Visible actions, tactics, riots, rights denial, or constructive dialogue displayed by parties.',
-            shortMeaning: 'Visible actions, words, and tactics.',
+            meaning:
+              'Visible actions, tactics, riots, destruction, denial of rights, or constructive dialogue displayed by parties.',
+            shortMeaning: 'Visible actions, riots, rights denial, or dialogue.',
           },
           {
             word: 'C — Context (Contradiction)',
-            meaning: 'Political, economic, legal, and environmental conditions creating incompatible interests.',
-            shortMeaning: 'Underlying political, economic, and resource conditions.',
+            meaning:
+              'Political, economic, legal, and environmental conditions creating incompatible interests (e.g., unemployment, scarce opportunities, unequal distribution).',
+            shortMeaning: 'Unemployment, resource scarcity, and structural conditions.',
           },
         ],
       },
+    ],
+  },
+  {
+    id: 'qs-m3-l6',
+    moduleId: 3,
+    lessonId: 'm3-l6',
+    lessonNumber: 6,
+    lessonTitle: 'Conflict Tree Analysis',
+    subtitle: 'Mapping Static Root Causes, Core Problem Trunk, Effects, and p. 130 ETHNIC ALIENATION tree diagram (pp. 130–131).',
+    entries: [
       {
         id: 'm3-tree',
         word: 'Conflict Tree Analysis',
         meaning:
-          'Participatory graphic tool helping teams agree on the core issue, connect root causes to effects, and prioritize interventions.',
+          'Participatory graphic sorting tool helping teams agree on the core issue, connect root causes to effects, and prioritize interventions.',
         shortMeaning: 'Sorting tool linking Root Causes, Core Problem, and Effects.',
         subItems: [
           {
-            word: 'Roots',
-            meaning: 'Structural / "static" root causes (unjust laws, poverty, unmet human needs) that shift slowly over the long term.',
-            shortMeaning: 'Structural root causes (slow to change).',
+            word: 'Roots (Static Root Causes)',
+            meaning:
+              'Structural / "static" root causes that shift slowly over the long term. Textbook sample (p. 130): Corrupt political leaders, Lack of Freedom & Equity, Current constituencies, Unequal development, and Unjust Law.',
+            shortMeaning: 'Structural causes (p. 130: Corrupt leaders, Unjust Law, Unequal dev).',
           },
           {
-            word: 'Trunk',
-            meaning: 'Manifest core issue or central "topic" openly contested by conflicting parties.',
-            shortMeaning: 'Manifest core problem openly contested.',
+            word: 'Trunk (Core Problem)',
+            meaning:
+              'Manifest core issue or central "topic" openly contested by conflicting parties. Textbook sample (p. 130): ETHNIC ALIENATION.',
+            shortMeaning: 'Manifest core issue (p. 130 sample: ETHNIC ALIENATION).',
           },
           {
-            word: 'Branches & Leaves',
-            meaning: 'Dynamic factors and effects (escalation, fear, broken trust, communication style) addressed by quick multi-track interventions.',
-            shortMeaning: 'Dynamic effects and shifting symptoms.',
+            word: 'Branches & Leaves (Dynamic Effects)',
+            meaning:
+              'Dynamic factors and visible effects addressed by agile short-term interventions ("quick money"). Textbook sample (p. 130): fear, unfair representation, looting, hatred and suspicion, killing.',
+            shortMeaning: 'Dynamic effects (p. 130: fear, unfair representation, looting, killing).',
           },
           {
             word: 'Bird or Worm Symbol',
-            meaning: 'Visual marker placed on the tree by participants to show where their own peacebuilding efforts intervene.',
+            meaning:
+              'Visual marker placed on the tree by participants (Step 5) to show where their own conflict transformation efforts intervene.',
             shortMeaning: 'Marks where your own intervention targets the conflict.',
           },
         ],
@@ -542,10 +606,12 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
     ],
   },
   {
-    id: 'qs-m3-mindanao-violence-extremism',
+    id: 'qs-m3-l7',
     moduleId: 3,
-    title: 'Module 3 · Mindanao Peace Context, Violence Typology & Violent Extremism',
-    subtitle: 'Mindanao Tri-People, historical milestones, Galtung & Toh Swee-Hin violence matrices, terrorism, and radicalization.',
+    lessonId: 'm3-l7',
+    lessonNumber: 7,
+    lessonTitle: 'Navigating the Sea of Mindanao Conflict to Find Peace',
+    subtitle: 'Mindanao Tri-People, economic paradox, and full historical timeline 1280 AD–2018 BOL (pp. 132–139).',
     entries: [
       {
         id: 'm3-mindanao-tri',
@@ -564,24 +630,26 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
       },
       {
         id: 'm3-mindanao-timeline',
-        word: 'Mindanao Conflict & Peace Milestones',
-        meaning: 'Key laws, accords, and turning points from pre-colonial sultanates to BARMM.',
-        shortMeaning: 'Key treaties, laws, and events from 1450 to BARMM.',
+        word: 'Mindanao Conflict & Peace Milestones (1280 AD – 2018)',
+        meaning: 'Complete chronological laws, treaties, and turning points from early Islamization to BARMM (pp. 133–134).',
+        shortMeaning: 'Treaties, land acts, wars, and accords from 1280 AD to BARMM.',
         subItems: [
           {
-            word: '1450 · Sultanate of Sulu',
-            meaning: 'First major pre-colonial Mindanao sultanate, followed by Maguindanao and Buayan.',
-            shortMeaning: 'First major Mindanao sultanate (1450).',
+            word: '1280 AD & 1450 · Islamization & Sultanate of Sulu',
+            meaning: '1280 AD arrival of Islam in Sulu, followed by establishment of the Sultanate of Sulu (1450), Maguindanao, and Buayan.',
+            shortMeaning: '1280 AD Islam in Sulu; 1450 Sultanate of Sulu.',
           },
           {
-            word: '1521–1898 · Spanish Era',
-            meaning: 'Divide-and-conquer policy pitting Christianized natives vs. Moro; 1645 Sulu–Spanish Treaty; 1876 Sulu fleet destruction.',
-            shortMeaning: 'Divide-and-conquer, 1645 Treaty, 1876 Sulu fleet defeat.',
+            word: '1521–1898 · Spanish Colonial Period',
+            meaning:
+              '1619 divide-and-conquer policy pitting Christianized natives vs. Moro; 1636 Simuay Treaty (Maguindanao); 1645 Sulu–Spanish Treaty; 1876 Sulu fleet destruction; Dec 10, 1898 Treaty of Paris ceding PH to US.',
+            shortMeaning: '1619 divide-and-rule, 1636 Simuay/1645 Treaties, 1898 Treaty of Paris.',
           },
           {
-            word: '1889–1945 · American Regime',
-            meaning: '1902 Philippine Bill, Public Land Act, Public School System, and Agricultural Colonies.',
-            shortMeaning: '1902 Phil. Bill, Public Land Act, Agricultural Colonies.',
+            word: '1898–1945 · American Regime',
+            meaning:
+              '1902 Philippine Bill & Public Land Act; 1903 Moro Province; 1907 Agusan Province; 1913 Act No. 2254 creating Agricultural Colonies; Public School System.',
+            shortMeaning: '1902 Phil. Bill/Land Act, 1903 Moro Prov., 1907 Agusan, 1913 Act 2254.',
           },
           {
             word: '1946–1971 · Philippine Republic',
@@ -604,14 +672,16 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
             shortMeaning: 'Split 10 provinces into Regions IX & XII; MILF broke away.',
           },
           {
-            word: '1989 · RA 6734 (Organic Act for ARMM)',
-            meaning: 'Enacted under Corazon Aquino; plebiscite ratified only 4 provinces (Lanao del Sur, Maguindanao, Sulu, Tawi-Tawi).',
-            shortMeaning: 'Created ARMM (4 provinces ratified under Cory Aquino).',
+            word: '1989 & 1992 · RA 6734 (ARMM) & NUC',
+            meaning:
+              '1989 RA 6734 (Cory Aquino) ratified in 4 provinces (Lanao del Sur, Maguindanao, Sulu, Tawi-Tawi); 1992 National Unification Commission (NUC) nationwide consultations.',
+            shortMeaning: '1989 RA 6734 (4-province ARMM); 1992 NUC peace consultations.',
           },
           {
-            word: 'Sept 2, 1996 · Final Peace Agreement & SPCPD',
-            meaning: 'Ramos–MNLF accord creating the Southern Philippines Council for Peace and Development (SPCPD) and expanding ARMM.',
-            shortMeaning: 'Ramos–MNLF final peace pact; created SPCPD.',
+            word: '1996–1997 · Jakarta Accord, Final Peace Agreement & SPCPD',
+            meaning:
+              '1996 Jakarta Agreement and Sept 2 Final Peace Agreement (Ramos–MNLF); 1997 Creation of Southern Philippines Council for Peace and Development (SPCPD).',
+            shortMeaning: '1996 Jakarta/Final Peace Agreement; 1997 SPCPD created.',
           },
           {
             word: '2000 & 2008 · All-Out War & MOA-AD',
@@ -631,6 +701,16 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    id: 'qs-m3-l8',
+    moduleId: 3,
+    lessonId: 'm3-l8',
+    lessonNumber: 8,
+    lessonTitle: 'Dimensions of Violence',
+    subtitle: 'WHO/Marx definitions, Galtung’s Direct–Structural–Cultural triangle, Negative vs. Positive Peace, and Toh Swee-Hin matrix (pp. 140–145).',
+    entries: [
       {
         id: 'm3-violence-defs',
         word: 'Violence (WHO, Marx & Minimum Peace)',
@@ -712,6 +792,16 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    id: 'qs-m3-l9',
+    moduleId: 3,
+    lessonId: 'm3-l9',
+    lessonNumber: 9,
+    lessonTitle: 'Violent Extremism & Radicalization',
+    subtitle: 'UNSC Res. 1566 terrorism criteria, push/pull/contextual factors, 6 drivers, and 8 indoctrination signs (pp. 146–149).',
+    entries: [
       {
         id: 'm3-extremism-terms',
         word: 'Extremism, Violent Extremism, Terrorism & Radicalization',
@@ -773,18 +863,24 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
       },
     ],
   },
+
+  // =========================================================================
+  // MODULE 4 (5 LESSONS)
+  // =========================================================================
   {
-    id: 'qs-m4-styles-comm',
+    id: 'qs-m4-l1',
     moduleId: 4,
-    title: 'Module 4 · Conflict Modes, Communication, Dialogue & Active Listening',
-    subtitle: 'Thomas-Kilmann 5 modes, Castro-Galace axis, 9 communication elements, Schilling’s rules, dialogue, and listening.',
+    lessonId: 'm4-l1',
+    lessonNumber: 1,
+    lessonTitle: 'Responses to Conflict (Thomas-Kilmann & Castro-Galace)',
+    subtitle: 'Castro-Galace Issues vs. Relationships axes (Figure 2) and Thomas–Kilmann 5 conflict modes (pp. 151–155).',
     entries: [
       {
         id: 'm4-movement',
-        word: 'Conflict Style Movements (Castro & Galace, 2010)',
+        word: 'Conflict Style Movements (Castro & Galace, 2010 — Figure 2)',
         meaning:
-          'Maps conflict responses by Concern for Issues/Goals vs. Concern for Relationships as movements away (Avoidance), toward (Accommodation/Collaboration), or against (Competition).',
-        shortMeaning: 'Moves Away (Avoid), Toward (Accommodate/Collaborate), or Against (Compete).',
+          'Plots five conflict responses along Vertical (Importance of issues, concern for goals) vs. Horizontal (Importance of and concern for relationships) axes as movements away (Avoidance), toward (Accommodation/Collaboration), or against (Competition).',
+        shortMeaning: 'Goals axis vs. Relationships axis: Away (Avoid), Toward (Accommodate/Collaborate), Against (Compete).',
       },
       {
         id: 'm4-tki',
@@ -819,12 +915,22 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    id: 'qs-m4-l2',
+    moduleId: 4,
+    lessonId: 'm4-l2',
+    lessonNumber: 2,
+    lessonTitle: 'Effective Communication & Dialogue',
+    subtitle: 'Communication elements & cycle diagram, Schilling’s 6 rules, Debate vs. Dialogue (p. 158), and 3 Steps to Dialogue (pp. 156–159).',
+    entries: [
       {
         id: 'm4-communication',
         word: 'Communication (Latin: communicare)',
         meaning:
-          'Literally "sharing"—conveying knowledge, feelings, values, and ideas across words, media, contexts, and cultures (McCormack, 2014).',
-        shortMeaning: '"Sharing" messages across spoken, written, and nonverbal channels.',
+          'Literally "sharing"—conveying knowledge, feelings, values, and ideas across words, media, contexts, and cultures (McCormack, 2014). The p. 156 cycle links Sender & Receiver ↔ Message (Medium) via Listen, Understand, Feedback, Ask, and Respond.',
+        shortMeaning: '"Sharing" messages; p. 156 cycle links Sender & Receiver via Listen–Understand–Feedback–Ask–Respond.',
         subItems: [
           {
             word: '9 Elements of Communication',
@@ -846,28 +952,57 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
       },
       {
         id: 'm4-dialogue',
-        word: 'Dialogue',
+        word: 'Dialogue (Features, Debate Contrast & 3 Steps — p. 158)',
         meaning:
           'Genuine conversation aimed at mutual understanding, trust-building, and seeing the whole system rather than scoring debate points.',
-        shortMeaning: 'Open conversation for mutual understanding and trust, not debate.',
+        shortMeaning: 'Collaborative, empathetic exchange seeking common ground—not winning a debate.',
         subItems: [
+          {
+            word: '3 Features of a Dialogue (p. 158)',
+            meaning: '(1) Equality and absence of coercive influences; (2) Listen with empathy; (3) Bringing assumptions into the open.',
+            shortMeaning: 'Equality/no coercion · Listen with empathy · Open assumptions.',
+          },
+          {
+            word: 'Debate vs. Dialogue Key Contrast (p. 158)',
+            meaning:
+              'Debate is combative, assumes one right answer, listens to find flaws/defend assumptions, and seeks a vote/ratification; Dialogue is collaborative, explores common ground, listens to understand, reveals assumptions, and discovers options without forcing closure.',
+            shortMeaning: 'Debate = combative/win/vote; Dialogue = collaborative/understand/discover options.',
+          },
+          {
+            word: '3 Steps to Dialogue Infographic (p. 158)',
+            meaning:
+              '1. Know Where You Stand (Vision, Goals/Purpose, Values, Analyze situation) → 2. Meet the Other (Dialogue, Data gathering, Explore interests, Breaking stereotypes, Joint action) → 3. See What We Can Do Together (Generate/explore options, Problem-solving, Joint action).',
+            shortMeaning: '1. Know Where You Stand → 2. Meet the Other → 3. See What We Can Do Together.',
+          },
+          {
+            word: '7-Step Process of Dialogue in Peacebuilding (p. 158)',
+            meaning:
+              '(1) Provide a safe place; (2) Agree to the objective of dialogue; (3) Build capacity to communicate; (4) Focus on relationship alongside issues; (5) Commit authentically to your disposition; (6) Stay prepared to change; (7) Maintain no hidden agenda.',
+            shortMeaning: 'Safe place, agreed objective, build capacity, focus on relationship, commit, openness to change, no hidden agenda.',
+          },
           {
             word: '4 Causes of Dialogue Failure',
             meaning: 'Lack of right disposition, not the right time, not the right partner, lack of preparation.',
             shortMeaning: 'Wrong disposition, wrong time, wrong partner, unprepared.',
           },
           {
-            word: '4 Core Dispositions',
-            meaning: 'Openness, Respect, Wonder & Understanding, Humility & Love.',
-            shortMeaning: 'Openness, Respect, Wonder & Understanding, Humility & Love.',
-          },
-          {
-            word: '4 Essential Qualities',
-            meaning: 'Silence (to listen well), Position (knowing where you stand), Tension (to seek truth), Patience (for the long wait).',
-            shortMeaning: 'Silence, Position, Tension, Patience.',
+            word: '4 Core Dispositions & 4 Essential Qualities',
+            meaning:
+              'Dispositions: Openness, Respect, Wonder & Understanding, Humility & Love. Qualities: Silence (to listen well), Position (knowing where you stand), Tension (to seek truth), Patience (for the long wait).',
+            shortMeaning: 'Openness/Respect/Wonder/Humility + Silence, Position, Tension, Patience.',
           },
         ],
       },
+    ],
+  },
+  {
+    id: 'qs-m4-l3',
+    moduleId: 4,
+    lessonId: 'm4-l3',
+    lessonNumber: 3,
+    lessonTitle: 'Active Listening Skills',
+    subtitle: 'Six listening faculties, four traits, seven practical listening skills, and four cautions (pp. 160–162).',
+    entries: [
       {
         id: 'm4-listening',
         word: 'Active Listening',
@@ -903,10 +1038,12 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
     ],
   },
   {
-    id: 'qs-m4-adr-mindanao',
+    id: 'qs-m4-l4',
     moduleId: 4,
-    title: 'Module 4 · Conventional & Traditional Mindanao ADR',
-    subtitle: 'Principled negotiation, mediation, Med-Arb, and Maranao/Bangsamoro Salsilah, Kandori, and Hiyas.',
+    lessonId: 'm4-l4',
+    lessonNumber: 4,
+    lessonTitle: 'Conventional Methods of Resolving Conflict',
+    subtitle: 'Principled negotiation, distributive vs. integrative bargaining, mediation roadmap + conflict mapping, and Med-Arb (pp. 163–166).',
     entries: [
       {
         id: 'm4-negotiation',
@@ -946,9 +1083,10 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
             shortMeaning: 'Opening → Perspectives → Summary → Problem Solving → Closure → Signing → Healing.',
           },
           {
-            word: 'Pre-Mediation & Post-Mediation',
-            meaning: 'Pre-Mediation covers conciliation & conflict mapping before talks; Post-Mediation ensures monitoring and evaluation.',
-            shortMeaning: 'Pre = mapping & conciliation; Post = monitoring & evaluation.',
+            word: 'Conflict Mapping, Pre-Mediation & Post-Mediation (p. 164)',
+            meaning:
+              'Top cycle node Conflict Mapping guides Pre-Mediation (Conciliation) into the 7-step Mediation Road Map, followed by Post-Mediation (Monitoring & Evaluation).',
+            shortMeaning: 'Conflict Mapping → Pre-Mediation (Conciliation) → Road Map → Post-Mediation (M&E).',
           },
         ],
       },
@@ -959,71 +1097,74 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
           'Hybrid ADR process where disputing parties agree beforehand to attempt mediation first, while authorizing the third party to issue a binding decision if mediation fails.',
         shortMeaning: 'Mediation first; neutral makes a binding decision if talks fail.',
       },
+    ],
+  },
+  {
+    id: 'qs-m4-l5',
+    moduleId: 4,
+    lessonId: 'm4-l5',
+    lessonNumber: 5,
+    lessonTitle: 'Traditional Mindanao Conflict Resolution (Salsilah, Kandori & Hiyas)',
+    subtitle: 'Taritib, Ijmah, Ulama, Panorogonan, Salsilah kinship terms, complete steps a–h, Kandori, and Hiyas (pp. 167–169).',
+    entries: [
       {
         id: 'm4-mindanao-adr',
-        word: 'Mindanao Customary ADR (Taritib & Ijmah)',
+        word: 'Mindanao Customary ADR (Taritib, Ijmah & Salsilah)',
         meaning:
-          'Community-rooted clan conflict settlement guided by Maranao customary rules (Taritib) and collective consensus (Ijmah) across steps c–h.',
-        shortMeaning: 'Clan settlement via Maranao customary law (Taritib) and consensus (Ijmah).',
+          'Community-rooted clan conflict settlement guided by customary rules (Taritib) and collective consensus (Ijmah) led by Ulama or Panorogonan across full steps a–h.',
+        shortMeaning: 'Clan settlement via Taritib, Ijmah, Ulama/Panorogonan, Salsilah, Kandori, and Hiyas.',
         subItems: [
           {
-            word: 'Rido',
-            meaning: 'Protracted retaliatory feuding between families or clans over land, politics, killings, or wounded honor.',
-            shortMeaning: 'Protracted retaliatory clan feuding.',
-          },
-          {
-            word: 'Maratabat',
-            meaning: 'Deeply held Maranao sense of family honor, pride, and social esteem whose injury sparks Rido and whose restoration sustains peace.',
-            shortMeaning: 'Deeply held Maranao clan honor and pride.',
-          },
-          {
-            word: 'Salsilah (Tarsila)',
+            word: 'Taritib & Ijmah (Customary Law)',
             meaning:
-              'Genealogical lineage tracing shared ancestral bloodlines in 3 steps: (1) assign respected common relative-mediator; (2) gather facts; (3) propose fair kinship-based settlement.',
-            shortMeaning: 'Lineage tracing shared ancestry to mediate settlement.',
+              'Taritib (Arabic: "Order" or rulings) and Ijmah (Arabic: "Custom" or tradition, collective consensus) form the Traditional/Customary Law of the people.',
+            shortMeaning: 'Taritib = Order/rulings; Ijmah = Custom/consensus.',
           },
           {
-            word: 'Katotonganaya',
-            meaning: 'Being relatives by either affinity (marriage) or consanguinity (blood).',
-            shortMeaning: 'Relatives by marriage (affinity) or blood (consanguinity).',
-          },
-          {
-            word: 'Kapakatotompoktompok',
-            meaning: 'Close kinship and clan relationship ties.',
-            shortMeaning: 'Close clan and family relationship ties.',
-          },
-          {
-            word: 'Bangsa',
-            meaning: 'Nationhood, shared peoplehood, and collective identity.',
-            shortMeaning: 'Shared nationhood and peoplehood.',
-          },
-          {
-            word: 'Kandori (Step g)',
+            word: 'Ulama & Panorogonan',
             meaning:
-              'Grand public thanksgiving celebration sealing conflict settlement, witnessed by LGU leaders, military officials, elders, and both families.',
-            shortMeaning: 'Public thanksgiving feast sealing peace before officials and clans.',
+              'Respected mediators appointed in Step b: Ulama (Islamic religious scholar) or Panorogonan (group of traditional leaders—Sultan, Datu, or Bai-a labi).',
+            shortMeaning: 'Ulama (religious scholars) & Panorogonan (Sultan, Datu, Bai-a labi).',
           },
           {
-            word: 'Hiyas (Blood Money / Diyat — Step h)',
+            word: 'Rido & Maratabat',
             meaning:
-              'Material indemnification and arranged intermarriage during healing in fatal Rido cases, transforming former enemies into kin.',
-            shortMeaning: 'Blood money and intermarriage transforming enemies into kin.',
+              'Rido is protracted retaliatory clan feuding over land, politics, killings, or wounded honor; Maratabat is deeply held Maranao honor/pride whose restoration sustains peace.',
+            shortMeaning: 'Rido = retaliatory clan feud; Maratabat = Maranao honor/pride.',
           },
           {
-            word: 'Settlement Sequence (Steps c–h)',
+            word: 'Salsilah (Tarsila) & Kinship Vocabulary',
             meaning:
-              'Step c: Determination of Process → Step d: Counselling Procedures → Step e: Agreement Points → Step f: Schedule of Settlement → Step g: Kandori → Step h: Hiyas & Intermarriage.',
-            shortMeaning: 'Process → Counseling → Agreement → Schedule → Kandori → Hiyas.',
+              'Genealogical tracing highlighting Katotonganaya (relatives by affinity/marriage or consanguinity/blood), Kapakatotompoktompok (relationship ties), and Bangsa (nationhood).',
+            shortMeaning: 'Lineage tracing linking Katotonganaya, Kapakatotompoktompok, and Bangsa.',
+          },
+          {
+            word: 'Full Settlement Sequence (Steps a–h, pp. 167–168)',
+            meaning:
+              'a. Conflict Mapping → b. Identification/appointment of Mediator (close relative, Ulama, or Panorogonan) → c. Determination of process → d. Counseling → e. Agreement points → f. Schedule of settlement → g. Kandori → h. Healing/Transformation (Hiyas & intermarriage).',
+            shortMeaning: 'a. Map → b. Appoint Mediator → c. Process → d. Counsel → e. Agree → f. Schedule → g. Kandori → h. Hiyas.',
+          },
+          {
+            word: 'Kandori (Step g) & Hiyas (Step h)',
+            meaning:
+              'Kandori is the grand public thanksgiving feast witnessed by LGU leaders, Philippine Army/military, elders, and both clans; Hiyas (blood money) and arranged intermarriage heal fatal Rido cases.',
+            shortMeaning: 'Kandori = public peace feast; Hiyas = blood money & intermarriage.',
           },
         ],
       },
     ],
   },
+
+  // =========================================================================
+  // MODULE 5 (3 LESSONS)
+  // =========================================================================
   {
-    id: 'qs-m5-transformation',
+    id: 'qs-m5-l1',
     moduleId: 5,
-    title: 'Module 5 · Conflict Transformation, Healing, Humility & Closure',
-    subtitle: 'Lederach’s journey & 6 principles, Hugh Miall’s 5 transformers, healing strategies, humility, and closure.',
+    lessonId: 'm5-l1',
+    lessonNumber: 1,
+    lessonTitle: 'Conflict Transformation as a Concept',
+    subtitle: 'Lederach’s journey metaphor & process-structure, 6 principles, and Hugh Miall’s Figure 1 & 5 transformers (pp. 176–181).',
     entries: [
       {
         id: 'm5-ct',
@@ -1106,38 +1247,54 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
       },
       {
         id: 'm5-miall',
-        word: 'Hugh Miall’s Expanded Triangle & 5 Transformers (2004)',
+        word: 'Hugh Miall’s Expanded Triangle, Figure 1 & 5 Transformers (2004)',
         meaning:
-          'Expands Galtung’s ABC triangle (Contradiction → Context, Attitude → Memory, Behavior → Relation) into five multi-level transformers.',
-        shortMeaning: 'Expands ABC into Context, Memory, Relation + 5 change levels.',
+          'Expands Galtung’s ABC triangle (Contradiction → Context, Attitude → Memory, Behavior → Relation) inside concentric global/regional/state-society rings, pushed by Track I–III Transformers and Triggers (p. 179).',
+        shortMeaning: 'Expands ABC into Context, Memory, Relation + Figure 1 Tracks/Triggers + 5 transformers.',
         subItems: [
           {
-            word: '1. Context Transformations',
-            meaning: 'Long-term global, regional, geopolitical, or economic environment shifts.',
+            word: 'Figure 1 Systems, Transformers & Triggers (p. 179)',
+            meaning:
+              'Nested rings (Global → Regional → State/Society → Context: development, governance, institutions, culture, communities) holding inner C/A/B, memories, and relationships; acted on by Transformers (Track I, Track II, Track III initiatives) vs. Triggers (arms sales, diasporas, overspill of regional conflicts).',
+            shortMeaning: 'Nested levels with Track I–III transformers vs. triggers (arms sales, diasporas, regional overspill).',
+          },
+          {
+            word: '1. Context Transformations (Global/Regional · Long-term)',
+            meaning: 'Change in the international or regional environment; shifts in geopolitical/economic context.',
             shortMeaning: 'Global or regional environment shifts.',
           },
           {
-            word: '2. Structure Transformations',
-            meaning: 'Long-term state/society shift from asymmetric to symmetric power and dismantling "markets of violence."',
+            word: '2. Structure Transformations (State/Society · Long-term)',
+            meaning: 'Change from asymmetric to symmetric relations; change in power structures; transforming "markets of violence."',
             shortMeaning: 'Asymmetric to symmetric power; ending "markets of violence."',
           },
           {
-            word: '3. Actor Transformations',
-            meaning: 'Changes in party leadership, goals, constituencies, or internal party dynamics.',
-            shortMeaning: 'Changes in leadership, goals, or party factions.',
+            word: '3. Actor Transformations (Party/Elites · Rapid)',
+            meaning: 'Changes of leadership, goals, intra-party dynamics, constituencies, or changing actors.',
+            shortMeaning: 'Changes in leadership, goals, constituencies, or actors.',
           },
           {
-            word: '4. Issue Transformations',
+            word: '4. Issue Transformations (Party/Elites · Rapid)',
             meaning: 'Transcending or reframing contested issues, constructive compromise, or de-linking/re-linking issues.',
             shortMeaning: 'Reframing, compromising, or de-linking issues.',
           },
           {
-            word: '5. Personal / Elite Transformations',
-            meaning: 'Individual changes of perspective, heart, will, and gestures of conciliation.',
+            word: '5. Personal / Elite Transformations (Individual · Rapid)',
+            meaning: 'Changes of perspective, changes of heart, changes of will, and gestures of conciliation.',
             shortMeaning: 'Individual change of heart, will, and conciliation.',
           },
         ],
       },
+    ],
+  },
+  {
+    id: 'qs-m5-l2',
+    moduleId: 5,
+    lessonId: 'm5-l2',
+    lessonNumber: 2,
+    lessonTitle: 'Healing and Reconciliation',
+    subtitle: 'Physical vs. Spiritual Healing and the 20-item checklist across Four Healing Strategies (pp. 182–184).',
+    entries: [
       {
         id: 'm5-healing',
         word: 'Healing & Reconciliation',
@@ -1177,6 +1334,16 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
           },
         ],
       },
+    ],
+  },
+  {
+    id: 'qs-m5-l3',
+    moduleId: 5,
+    lessonId: 'm5-l3',
+    lessonNumber: 3,
+    lessonTitle: 'Humility and Closure',
+    subtitle: 'Four expressions of Humility, Closure, and MSU’s peace mission conclusion in MINSUPALA (pp. 185–187).',
+    entries: [
       {
         id: 'm5-humility',
         word: 'Humility',
@@ -1208,10 +1375,10 @@ export const QUICK_SHEET_GROUPS: QuickSheetGroup[] = [
       },
       {
         id: 'm5-closure',
-        word: 'Closure',
+        word: 'Closure & MSU MINSUPALA Peace Mission (pp. 185–187)',
         meaning:
-          'Literally "the end" of conflict—signifying readiness to begin a more meaningful relationship and celebration of a brand new, better self.',
-        shortMeaning: '"The end" of conflict; readiness for a brand new self and deeper relationship.',
+          'Literally "the end" of conflict—signifying readiness to begin a more meaningful relationship and celebration of a brand new, better self; culminates in MSU’s peace mission in MINSUPALA so children can sing, dance, laugh, and enjoy together.',
+        shortMeaning: '"The end" of conflict; brand new self and MSU’s MINSUPALA peace vision.',
       },
     ],
   },

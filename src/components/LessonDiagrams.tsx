@@ -126,64 +126,146 @@ export const LessonDiagram: React.FC<LessonDiagramProps> = ({ diagramId }) => {
         </svg>
       );
 
+    case 'causes-emergence-spiral':
+      return (
+        <svg viewBox="0 0 760 255" className="w-full h-auto" role="img" aria-label="Illustration of the Causes and Emergence of Conflicts: Sequence of events">
+          {/* Concentric rings matching textbook p. 119 */}
+          <ellipse cx="220" cy="142" rx="195" ry="96" className="fill-slate-100 dark:fill-slate-800/70 stroke-slate-400 dark:stroke-slate-600" strokeWidth="1.5" />
+          <ellipse cx="220" cy="145" rx="152" ry="74" className="fill-amber-50/70 dark:fill-amber-950/30 stroke-amber-400 dark:stroke-amber-600" strokeWidth="1.5" />
+          <ellipse cx="220" cy="148" rx="108" ry="52" className="fill-rose-50/70 dark:fill-rose-950/30 stroke-rose-400 dark:stroke-rose-600" strokeWidth="1.5" />
+          <ellipse cx="220" cy="150" rx="64" ry="30" className="fill-teal-100 dark:fill-teal-900/60 stroke-teal-600 dark:stroke-teal-400" strokeWidth="1.5" />
+
+          {/* Droplet / CAUSES at top */}
+          <text x="220" y="24" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[15px] font-bold tracking-wider">CAUSES</text>
+          <path d="M 220 29 C 228 40, 228 48, 220 50 C 212 48, 212 40, 220 29 Z" className="fill-teal-600 dark:fill-teal-400" />
+          <path d="M 220 52 L 220 116" className="stroke-teal-600 dark:stroke-teal-400" strokeWidth="1.5" strokeDasharray="3 3" />
+
+          {/* Labels on concentric rings */}
+          <text x="220" y="68" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[12px] font-bold">Conflict</text>
+          <text x="220" y="90" textAnchor="middle" className="fill-rose-800 dark:fill-rose-300 text-[11.5px] font-semibold">Incident</text>
+          <text x="220" y="112" textAnchor="middle" className="fill-amber-800 dark:fill-amber-300 text-[11.5px] font-semibold">Tensions</text>
+          <text x="220" y="146" textAnchor="middle" className="fill-teal-900 dark:fill-teal-200 text-[10.5px] font-semibold">Conditions</text>
+          <text x="220" y="159" textAnchor="middle" className="fill-teal-900 dark:fill-teal-200 text-[10.5px] font-semibold">favourable to conflict</text>
+
+          {/* Right side breakdown */}
+          <rect x="440" y="22" width="300" height="214" rx="10" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" strokeWidth="1.5" />
+          <text x="460" y="48" className="fill-slate-900 dark:fill-slate-100 text-[13px] font-semibold">Sequence of Emergence (p. 119)</text>
+          <text x="460" y="76" className="fill-teal-700 dark:fill-teal-300 text-[11.5px] font-semibold">1. Causes &amp; Conditions Favourable to Conflict</text>
+          <text x="460" y="94" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">Unfair power/resources, poor governance, unmet needs</text>
+          <text x="460" y="122" className="fill-amber-700 dark:fill-amber-300 text-[11.5px] font-semibold">2. Tensions Build Outward</text>
+          <text x="460" y="140" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">Stereotypes, prejudice, fear &amp; social distrust</text>
+          <text x="460" y="168" className="fill-rose-700 dark:fill-rose-300 text-[11.5px] font-semibold">3. Trigger Incident → Open Conflict</text>
+          <text x="460" y="186" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">A visible flashpoint erupts into open conflict across</text>
+          <text x="460" y="201" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">the surrounding structural environment</text>
+        </svg>
+      );
+
     case 'abc-triangle':
       return (
-        <svg viewBox="0 0 760 260" className="w-full h-auto" role="img" aria-label="Galtung ABC Conflict Triangle">
-          <polygon points="380,44 185,205 575,205" className="fill-teal-50/70 dark:fill-teal-950/30 stroke-teal-600 dark:stroke-teal-400" strokeWidth="2.5" />
-          <rect x="265" y="12" width="230" height="58" rx="10" className="fill-white dark:fill-slate-900 stroke-teal-500" strokeWidth="1.5" />
-          <text x="380" y="34" textAnchor="middle" className="fill-teal-700 dark:fill-teal-300 text-[13px] font-semibold">A — Attitude (Internal)</text>
-          <text x="380" y="54" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Fear of losing power · Resentment · Stereotypes</text>
+        <svg viewBox="0 0 760 275" className="w-full h-auto" role="img" aria-label="Galtung ABC Conflict Triangle">
+          <defs>
+            <marker id="abc-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L6,3.5 z" className="fill-teal-600 dark:fill-teal-400" />
+            </marker>
+            <marker id="abc-arrow-rev" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto">
+              <path d="M6,0 L6,7 L0,3.5 z" className="fill-teal-600 dark:fill-teal-400" />
+            </marker>
+          </defs>
+          <polygon points="380,60 225,215 535,215" className="fill-teal-50/70 dark:fill-teal-950/30 stroke-slate-800 dark:stroke-slate-300" strokeWidth="2.5" />
+          {/* Curved mutual-influence arcs matching textbook p. 128 */}
+          <path d="M 326 68 Q 225 100 220 176" className="stroke-teal-600 dark:stroke-teal-400 fill-none" strokeWidth="1.8" strokeDasharray="7 4" markerStart="url(#abc-arrow-rev)" markerEnd="url(#abc-arrow)" />
+          <path d="M 434 68 Q 535 100 540 176" className="stroke-teal-600 dark:stroke-teal-400 fill-none" strokeWidth="1.8" strokeDasharray="3 4" markerStart="url(#abc-arrow-rev)" markerEnd="url(#abc-arrow)" />
+          <path d="M 275 232 Q 380 264 485 232" className="stroke-teal-600 dark:stroke-teal-400 fill-none" strokeWidth="1.8" strokeDasharray="3 4" markerStart="url(#abc-arrow-rev)" markerEnd="url(#abc-arrow)" />
 
-          <rect x="35" y="176" width="245" height="68" rx="10" className="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" strokeWidth="1.5" />
-          <text x="157" y="199" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[13px] font-semibold">B — Behavior (Visible)</text>
-          <text x="157" y="218" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Riots · Bombings · Imprisonment</text>
-          <text x="157" y="233" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[11px]">or Dialogue & Negotiation</text>
+          {/* Corner boxes */}
+          <rect x="330" y="18" width="100" height="32" rx="6" className="fill-white dark:fill-slate-900 stroke-teal-500" strokeWidth="1.5" />
+          <text x="380" y="38" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[13px] font-semibold">Attitude (A)</text>
 
-          <rect x="480" y="176" width="245" height="68" rx="10" className="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" strokeWidth="1.5" />
-          <text x="602" y="199" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[13px] font-semibold">C — Context / Contradiction</text>
-          <text x="602" y="218" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Unjust land ownership · Job scarcity</text>
-          <text x="602" y="233" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Unequal resource distribution</text>
+          <rect x="172" y="198" width="106" height="32" rx="6" className="fill-white dark:fill-slate-900 stroke-slate-500" strokeWidth="1.5" />
+          <text x="225" y="218" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[13px] font-semibold">Behaviour (B)</text>
 
-          <text x="380" y="148" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[12px] font-medium">All three corners reinforce</text>
-          <text x="380" y="165" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[12px] font-medium">each other dynamically</text>
+          <rect x="485" y="198" width="102" height="32" rx="6" className="fill-white dark:fill-slate-900 stroke-slate-500" strokeWidth="1.5" />
+          <text x="536" y="218" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[13px] font-semibold">Context (C)</text>
+
+          {/* Exact Textbook Examples boxes */}
+          <rect x="448" y="12" width="292" height="62" rx="8" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" strokeWidth="1.2" />
+          <text x="460" y="30" className="fill-teal-700 dark:fill-teal-300 text-[11px] font-semibold">Attitude Examples:</text>
+          <text x="460" y="46" className="fill-slate-700 dark:fill-slate-300 text-[10.5px]">Fear of losing power, resentment about historical</text>
+          <text x="460" y="61" className="fill-slate-700 dark:fill-slate-300 text-[10.5px]">wrongs, negative stereotypes, ethnic/religious hatred.</text>
+
+          <rect x="16" y="102" width="192" height="72" rx="8" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" strokeWidth="1.2" />
+          <text x="28" y="121" className="fill-slate-900 dark:fill-slate-100 text-[11px] font-semibold">Behaviour Examples:</text>
+          <text x="28" y="138" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">Riots, bombings, mass</text>
+          <text x="28" y="153" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">imprisonment or denial of</text>
+          <text x="28" y="168" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">human rights.</text>
+
+          <rect x="554" y="102" width="190" height="72" rx="8" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" strokeWidth="1.2" />
+          <text x="566" y="121" className="fill-slate-900 dark:fill-slate-100 text-[11px] font-semibold">Context Examples:</text>
+          <text x="566" y="138" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">Unjust land ownership, lack</text>
+          <text x="566" y="153" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">of jobs/opportunities, scarce</text>
+          <text x="566" y="168" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">resources, unequal distribution.</text>
+
+          <text x="380" y="158" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[11.5px] font-medium">All three corners</text>
+          <text x="380" y="174" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[11.5px] font-medium">mutually reinforce</text>
+          <text x="380" y="264" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">Complete ONE separate triangle for EACH major group involved</text>
         </svg>
       );
 
     case 'conflict-tree':
       return (
-        <svg viewBox="0 0 760 265" className="w-full h-auto" role="img" aria-label="Conflict Tree Analysis Model">
-          {/* Canopy / Branches */}
-          <ellipse cx="235" cy="68" rx="150" ry="52" className="fill-teal-50 dark:fill-teal-950/60 stroke-teal-500" strokeWidth="2" />
-          <text x="235" y="56" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[13px] font-semibold">Branches & Leaves</text>
-          <text x="235" y="76" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px]">Dynamic Factors & Visible Effects</text>
-          <text x="235" y="92" textAnchor="middle" className="fill-slate-500 dark:fill-slate-400 text-[10.5px]">(Fear, escalation, displacement)</text>
+        <svg viewBox="0 0 760 285" className="w-full h-auto" role="img" aria-label="Conflict Tree Analysis Model with Ethnic Alienation Sample">
+          {/* Canopy / Branches with textbook EFFECTS */}
+          <ellipse cx="220" cy="70" rx="190" ry="58" className="fill-teal-50 dark:fill-teal-950/60 stroke-teal-500" strokeWidth="2" />
+          <text x="220" y="29" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[11.5px] font-bold tracking-wider">EFFECTS (Branches &amp; Leaves)</text>
+          <rect x="132" y="37" width="60" height="20" rx="4" className="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="162" y="51" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[10.5px]">fear</text>
+          <rect x="218" y="34" width="126" height="24" rx="4" className="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="281" y="50" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[10px]">unfair representation</text>
+          <rect x="64" y="64" width="68" height="20" rx="4" className="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="98" y="78" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[10.5px]">looting</text>
+          <rect x="155" y="72" width="124" height="22" rx="4" className="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="217" y="87" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[10.5px]">hatred &amp; suspicion</text>
+          <rect x="298" y="68" width="64" height="20" rx="4" className="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="330" y="82" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[10.5px]">killing</text>
 
-          {/* Trunk */}
-          <rect x="200" y="116" width="70" height="72" rx="4" className="fill-amber-100 dark:fill-amber-900/50 stroke-amber-600 dark:stroke-amber-500" strokeWidth="1.5" />
-          <text x="235" y="148" textAnchor="middle" className="fill-amber-950 dark:fill-amber-200 text-[12px] font-semibold">TRUNK</text>
-          <text x="235" y="164" textAnchor="middle" className="fill-amber-800 dark:fill-amber-300 text-[10px]">Core Issue</text>
+          {/* Trunk with ETHNIC ALIENATION */}
+          <rect x="148" y="122" width="144" height="62" rx="5" className="fill-amber-100 dark:fill-amber-900/50 stroke-amber-600 dark:stroke-amber-500" strokeWidth="1.5" />
+          <text x="220" y="143" textAnchor="middle" className="fill-amber-950 dark:fill-amber-200 text-[11px] font-bold">CORE PROBLEM (TRUNK)</text>
+          <text x="220" y="164" textAnchor="middle" className="fill-amber-900 dark:fill-amber-300 text-[11.5px] font-semibold">ETHNIC ALIENATION</text>
 
           {/* Ground */}
-          <line x1="55" y1="188" x2="415" y2="188" className="stroke-slate-400 dark:stroke-slate-600" strokeWidth="2" strokeDasharray="5 4" />
+          <line x1="35" y1="184" x2="405" y2="184" className="stroke-slate-400 dark:stroke-slate-600" strokeWidth="2" strokeDasharray="5 4" />
 
-          {/* Roots */}
-          <path d="M 215 188 Q 175 220 120 242 M 235 188 L 235 245 M 255 188 Q 295 220 350 242" className="stroke-slate-600 dark:stroke-slate-400 fill-none" strokeWidth="3" />
-          <text x="235" y="258" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[12px] font-semibold">Roots — Structural / Static Root Causes</text>
+          {/* Roots with exact textbook CAUSES */}
+          <path d="M 195 184 Q 150 218 85 256 M 220 184 L 220 260 M 245 184 Q 290 218 355 256" className="stroke-slate-600 dark:stroke-slate-400 fill-none" strokeWidth="2.5" />
+          <rect x="44" y="196" width="112" height="26" rx="4" className="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="100" y="213" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[9.5px]">Corrupt political leaders</text>
+          <rect x="164" y="196" width="106" height="22" rx="4" className="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="217" y="211" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[9.5px]">Freedom &amp; Equity</text>
+          <rect x="278" y="196" width="116" height="22" rx="4" className="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="336" y="211" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[9.5px]">Unequal development</text>
+          <rect x="155" y="226" width="118" height="26" rx="4" className="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="214" y="243" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[9.5px]">Current constituencies</text>
+          <rect x="288" y="232" width="84" height="22" rx="4" className="fill-white dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="330" y="247" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[9.5px]">Unjust Law</text>
+          <text x="220" y="276" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[11.5px] font-bold">CAUSES (Structural Roots)</text>
 
           {/* Explanatory Legend */}
-          <rect x="435" y="22" width="305" height="68" rx="8" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" />
-          <text x="452" y="45" className="fill-teal-700 dark:fill-teal-300 text-[12px] font-semibold">1. Dynamic Factors (Short Horizon)</text>
-          <text x="452" y="64" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Communication & escalation; respond quickly to</text>
-          <text x="452" y="79" className="fill-slate-600 dark:fill-slate-400 text-[11px]">agile diplomacy ("quick money" interventions).</text>
+          <rect x="430" y="20" width="310" height="72" rx="8" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" />
+          <text x="448" y="42" className="fill-teal-700 dark:fill-teal-300 text-[12px] font-semibold">1. Dynamic Factors (Short Horizon)</text>
+          <text x="448" y="61" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Fear, looting, killing, hatred, escalation;</text>
+          <text x="448" y="77" className="fill-slate-600 dark:fill-slate-400 text-[11px]">handled via agile diplomacy ("quick money").</text>
 
-          <rect x="435" y="102" width="305" height="62" rx="8" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" />
-          <text x="452" y="124" className="fill-amber-700 dark:fill-amber-300 text-[12px] font-semibold">2. Manifest Core Problem</text>
-          <text x="452" y="144" className="fill-slate-600 dark:fill-slate-400 text-[11px]">The explicit topic disputing groups argue over.</text>
+          <rect x="430" y="104" width="310" height="66" rx="8" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" />
+          <text x="448" y="126" className="fill-amber-700 dark:fill-amber-300 text-[12px] font-semibold">2. Manifest Core Problem</text>
+          <text x="448" y="145" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Explicit central dispute (e.g., Ethnic Alienation)</text>
+          <text x="448" y="160" className="fill-slate-600 dark:fill-slate-400 text-[11px]">linking deep roots to dynamic leaves.</text>
 
-          <rect x="435" y="176" width="305" height="72" rx="8" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" />
-          <text x="452" y="198" className="fill-slate-900 dark:fill-slate-100 text-[12px] font-semibold">3. Structural Factors (Long Horizon)</text>
-          <text x="452" y="217" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Deep injustice & Human Needs; if ignored,</text>
-          <text x="452" y="232" className="fill-slate-600 dark:fill-slate-400 text-[11px]">the conflict inevitably regrows later.</text>
+          <rect x="430" y="182" width="310" height="78" rx="8" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" />
+          <text x="448" y="204" className="fill-slate-900 dark:fill-slate-100 text-[12px] font-semibold">3. Structural / Static Roots (Long Horizon)</text>
+          <text x="448" y="223" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Unjust Law, unequal development, corrupt leaders;</text>
+          <text x="448" y="238" className="fill-slate-600 dark:fill-slate-400 text-[11px]">if ignored, the conflict regrows. (Place bird/worm</text>
+          <text x="448" y="252" textAnchor="start" className="fill-slate-600 dark:fill-slate-400 text-[11px]">next to where your own work intervenes!)</text>
         </svg>
       );
 
@@ -297,30 +379,124 @@ export const LessonDiagram: React.FC<LessonDiagramProps> = ({ diagramId }) => {
         </svg>
       );
 
+    case 'castro-galace-axes':
+      return (
+        <svg viewBox="0 0 760 280" className="w-full h-auto" role="img" aria-label="Figure 2: Conflict Styles by Castro and Galace (2010)">
+          {/* Thick block-like axes matching Castro & Galace Figure 2 (p. 151) */}
+          <line x1="120" y1="234" x2="690" y2="234" className="stroke-slate-500 dark:stroke-slate-400" strokeWidth="2.5" />
+          <polygon points="690,228 704,234 690,240" className="fill-slate-500 dark:fill-slate-400" />
+          <line x1="120" y1="234" x2="120" y2="26" className="stroke-slate-500 dark:stroke-slate-400" strokeWidth="2.5" />
+          <polygon points="114,28 120,14 126,28" className="fill-slate-500 dark:fill-slate-400" />
+
+          <text x="412" y="262" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[12px] font-semibold">Importance of and concern for relationships →</text>
+          <text x="64" y="130" textAnchor="middle" transform="rotate(-90 64 130)" className="fill-slate-800 dark:fill-slate-200 text-[12px] font-semibold">Importance of issues, concern for goals →</text>
+
+          {/* Top-Left: Confrontation, competition */}
+          <rect x="148" y="24" width="248" height="62" rx="8" className="fill-rose-50 dark:fill-rose-950/50 stroke-rose-400 dark:stroke-rose-600" strokeWidth="1.5" />
+          <text x="272" y="45" textAnchor="middle" className="fill-rose-800 dark:fill-rose-300 text-[12px] font-semibold">Confrontation, competition</text>
+          <text x="272" y="61" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px] italic">litigation, arbitration</text>
+          <text x="272" y="77" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">one party wins, one party loses</text>
+
+          {/* Top-Right: Cooperation - interest based */}
+          <rect x="448" y="24" width="248" height="62" rx="8" className="fill-teal-50 dark:fill-teal-950/60 stroke-teal-500" strokeWidth="1.5" />
+          <text x="572" y="45" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[12px] font-semibold">Cooperation – interest based</text>
+          <text x="572" y="61" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px] italic">negotiation, bargaining, mediation</text>
+          <text x="572" y="77" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">both parties win</text>
+
+          {/* Center: Compromise - negotiated */}
+          <rect x="298" y="99" width="248" height="54" rx="8" className="fill-amber-50 dark:fill-amber-950/50 stroke-amber-400 dark:stroke-amber-600" strokeWidth="1.5" />
+          <text x="422" y="121" textAnchor="middle" className="fill-amber-800 dark:fill-amber-300 text-[12px] font-semibold">Compromise – negotiated</text>
+          <text x="422" y="140" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Both parties win and lose something</text>
+
+          {/* Bottom-Left: Avoidance/Deadlock */}
+          <rect x="148" y="166" width="228" height="54" rx="8" className="fill-slate-100 dark:fill-slate-800 stroke-slate-400 dark:stroke-slate-600" strokeWidth="1.5" />
+          <text x="262" y="188" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[12px] font-semibold">Avoidance / Deadlock</text>
+          <text x="262" y="207" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Both parties lose</text>
+
+          {/* Bottom-Right: Accommodation */}
+          <rect x="468" y="166" width="228" height="54" rx="8" className="fill-sky-50 dark:fill-sky-950/50 stroke-sky-400 dark:stroke-sky-600" strokeWidth="1.5" />
+          <text x="582" y="188" textAnchor="middle" className="fill-sky-800 dark:fill-sky-300 text-[12px] font-semibold">Accommodation</text>
+          <text x="582" y="207" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[11px]">One party wins, one party loses</text>
+        </svg>
+      );
+
     case 'communication-dialogue':
       return (
-        <svg viewBox="0 0 760 210" className="w-full h-auto" role="img" aria-label="Communication Loop and Dialogue Dispositions">
-          <rect x="25" y="40" width="145" height="66" rx="10" className="fill-teal-50 dark:fill-teal-950/50 stroke-teal-500" />
-          <text x="97" y="68" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[13px] font-semibold">Speaker / Sender</text>
-          <text x="97" y="88" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Encoding · "I" Messages</text>
+        <svg viewBox="0 0 760 230" className="w-full h-auto" role="img" aria-label="Communication: A Conversation Cycle">
+          <text x="380" y="22" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[13.5px] font-semibold">Communication: A Conversation (p. 156)</text>
 
-          <path d="M 172 62 L 262 62" className="stroke-teal-600 dark:stroke-teal-400" strokeWidth="2" />
-          <rect x="265" y="34" width="225" height="78" rx="10" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" />
-          <text x="377" y="60" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[13px] font-semibold">Message & Channel (Medium)</text>
-          <text x="377" y="80" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Context · Time & Place · Barriers</text>
-          <text x="377" y="97" textAnchor="middle" className="fill-teal-700 dark:fill-teal-300 text-[11px]">Wishes instead of Demands</text>
+          {/* Top curved flow Sender -> Message -> Receiver */}
+          <path d="M 185 68 Q 380 28 575 68" className="stroke-teal-600 dark:stroke-teal-400 fill-none" strokeWidth="2.5" markerEnd="url(#comm-arrow)" />
+          <rect x="305" y="34" width="150" height="36" rx="8" className="fill-white dark:fill-slate-900 stroke-teal-500" strokeWidth="1.5" />
+          <text x="380" y="56" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[12px] font-semibold">Message (Medium)</text>
 
-          <path d="M 492 62 L 585 62" className="stroke-teal-600 dark:stroke-teal-400" strokeWidth="2" />
-          <rect x="588" y="40" width="148" height="66" rx="10" className="fill-teal-50 dark:fill-teal-950/50 stroke-teal-500" />
-          <text x="662" y="68" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[13px] font-semibold">Receiver</text>
-          <text x="662" y="88" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[11px]">Decoding · Listening</text>
+          {/* Bottom curved return flow */}
+          <path d="M 575 130 Q 380 170 185 130" className="stroke-teal-600 dark:stroke-teal-400 fill-none" strokeWidth="2.5" markerEnd="url(#comm-arrow)" />
+          <rect x="305" y="130" width="150" height="36" rx="8" className="fill-white dark:fill-slate-900 stroke-teal-500" strokeWidth="1.5" />
+          <text x="380" y="152" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[12px] font-semibold">Message (Medium)</text>
 
-          <path d="M 662 110 C 662 150, 97 150, 97 110" className="stroke-slate-400 dark:stroke-slate-500 fill-none" strokeWidth="1.5" strokeDasharray="5 4" />
-          <text x="380" y="148" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11.5px] font-medium">Feedback Loop + Clarification</text>
+          {/* Left Speaker / Sender and receiver */}
+          <rect x="20" y="52" width="165" height="114" rx="10" className="fill-teal-50 dark:fill-teal-950/50 stroke-teal-500" strokeWidth="1.5" />
+          <text x="102" y="75" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[12.5px] font-semibold">Sender &amp; Receiver</text>
+          <text x="102" y="96" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px]">Listen · Understand</text>
+          <text x="102" y="114" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px]">Feedback · Ask · Respond</text>
+          <text x="102" y="144" textAnchor="middle" className="fill-slate-500 dark:fill-slate-400 text-[10px]">Encoding · &quot;I&quot; Messages</text>
 
-          <rect x="25" y="166" width="711" height="34" rx="8" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" />
-          <text x="380" y="187" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">
-            Dialogue Dispositions: Openness · Respect · Wonder · Understanding · Humility · Love
+          {/* Right Speaker / Sender and receiver */}
+          <rect x="575" y="52" width="165" height="114" rx="10" className="fill-teal-50 dark:fill-teal-950/50 stroke-teal-500" strokeWidth="1.5" />
+          <text x="657" y="75" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[12.5px] font-semibold">Sender &amp; Receiver</text>
+          <text x="657" y="96" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px]">Listen · Understand</text>
+          <text x="657" y="114" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px]">Feedback · Ask · Respond</text>
+          <text x="657" y="144" textAnchor="middle" className="fill-slate-500 dark:fill-slate-400 text-[10px]">Decoding · Respect</text>
+
+          <rect x="20" y="182" width="720" height="36" rx="8" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" />
+          <text x="380" y="204" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">
+            9 Elements: Speaker · Message · Encoding · Channel · Decoding · Receiver · Feedback · Context · Barrier
+          </text>
+          <defs>
+            <marker id="comm-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" className="fill-teal-600 dark:fill-teal-400" />
+            </marker>
+          </defs>
+        </svg>
+      );
+
+    case 'three-steps-dialogue':
+      return (
+        <svg viewBox="0 0 760 250" className="w-full h-auto" role="img" aria-label="Three (3) Steps to Dialogue Infographic">
+          <text x="380" y="24" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[14px] font-semibold">THREE (3) STEPS TO DIALOGUE (p. 158)</text>
+
+          {/* Step 1 */}
+          <rect x="20" y="42" width="224" height="140" rx="10" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" strokeWidth="1.5" />
+          <text x="48" y="128" className="fill-teal-700 dark:fill-teal-400 text-[58px] font-bold">1</text>
+          <text x="148" y="68" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[12px] font-bold">KNOW WHERE YOU STAND</text>
+          <text x="96" y="94" className="fill-slate-700 dark:fill-slate-300 text-[11px]">• Vision</text>
+          <text x="96" y="112" className="fill-slate-700 dark:fill-slate-300 text-[11px]">• Goals / Purpose</text>
+          <text x="96" y="130" className="fill-slate-700 dark:fill-slate-300 text-[11px]">• Values</text>
+          <text x="96" y="148" className="fill-slate-700 dark:fill-slate-300 text-[11px]">• Analyze the situation</text>
+
+          {/* Step 2 */}
+          <rect x="268" y="42" width="224" height="140" rx="10" className="fill-teal-50 dark:fill-teal-950/50 stroke-teal-500" strokeWidth="1.5" />
+          <text x="292" y="128" className="fill-teal-700 dark:fill-teal-300 text-[58px] font-bold">2</text>
+          <text x="394" y="68" textAnchor="middle" className="fill-teal-900 dark:fill-teal-200 text-[12px] font-bold">MEET THE OTHER</text>
+          <text x="342" y="92" className="fill-slate-700 dark:fill-slate-300 text-[11px]">• Dialogue</text>
+          <text x="342" y="110" className="fill-slate-700 dark:fill-slate-300 text-[11px]">• Data gathering</text>
+          <text x="342" y="128" className="fill-slate-700 dark:fill-slate-300 text-[11px]">• Explore interests</text>
+          <text x="342" y="146" className="fill-slate-700 dark:fill-slate-300 text-[11px]">• Breaking of stereotypes</text>
+          <text x="342" y="164" className="fill-slate-700 dark:fill-slate-300 text-[11px]">• Joint action</text>
+
+          {/* Step 3 */}
+          <rect x="516" y="42" width="224" height="140" rx="10" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" strokeWidth="1.5" />
+          <text x="540" y="128" className="fill-teal-700 dark:fill-teal-400 text-[58px] font-bold">3</text>
+          <text x="642" y="66" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[11.5px] font-bold">SEE WHAT WE CAN DO</text>
+          <text x="642" y="80" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[11.5px] font-bold">TOGETHER</text>
+          <text x="588" y="106" className="fill-slate-700 dark:fill-slate-300 text-[11px]">• Generate, explore options</text>
+          <text x="588" y="128" className="fill-slate-700 dark:fill-slate-300 text-[11px]">• Problem-solving</text>
+          <text x="588" y="150" className="fill-slate-700 dark:fill-slate-300 text-[11px]">• Joint action</text>
+
+          <rect x="20" y="196" width="720" height="40" rx="8" className="fill-slate-900 dark:fill-slate-800" />
+          <text x="380" y="220" textAnchor="middle" className="fill-white text-[11.5px] font-medium">
+            3 Features: Equality &amp; no coercion · Empathy · Open assumptions | 7-Step Process: Safe place → Objective → Capacity → Relationship → Committed → Prepared to change → No hidden agenda
           </text>
         </svg>
       );
@@ -343,34 +519,51 @@ export const LessonDiagram: React.FC<LessonDiagramProps> = ({ diagramId }) => {
           ))}
           <rect x="20" y="142" width="720" height="46" rx="9" className="fill-teal-50 dark:fill-teal-950/50 stroke-teal-500" />
           <text x="380" y="170" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[12px] font-medium">
-            Healing Effect: Non-judgmental space + Patience with silence → Reaffirms self-worth & genuine connection
+            Healing Effect: Non-judgmental space + Patience with silence → Reaffirms self-worth &amp; genuine connection
           </text>
         </svg>
       );
 
     case 'mediation-roadmap':
       return (
-        <svg viewBox="0 0 760 230" className="w-full h-auto" role="img" aria-label="Mediation Intervention Roadmap">
-          <rect x="18" y="24" width="150" height="176" rx="10" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" />
-          <text x="93" y="54" textAnchor="middle" className="fill-teal-700 dark:fill-teal-300 text-[12px] font-semibold">1. Pre-Mediation</text>
-          <text x="93" y="82" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px]">Conciliation</text>
-          <text x="93" y="102" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px]">& Conflict Mapping</text>
+        <svg viewBox="0 0 760 275" className="w-full h-auto" role="img" aria-label="Mediator Intervention Process Overview">
+          {/* Top overview cycle matching p. 164 */}
+          <rect x="295" y="12" width="170" height="32" rx="6" className="fill-amber-50 dark:fill-amber-950/50 stroke-amber-500" strokeWidth="1.5" />
+          <text x="380" y="32" textAnchor="middle" className="fill-amber-900 dark:fill-amber-300 text-[11.5px] font-bold">CONFLICT MAPPING</text>
 
-          <rect x="188" y="24" width="385" height="176" rx="10" className="fill-teal-50/70 dark:fill-teal-950/40 stroke-teal-500" strokeWidth="1.5" />
-          <text x="380" y="48" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[13px] font-semibold">2. Formal Mediation Road Map (7 Steps)</text>
-          <text x="205" y="76" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">1. Mediator’s Opening Remarks</text>
-          <text x="205" y="96" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">2. Parties Share Perspectives on the Problem</text>
-          <text x="205" y="116" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">3. Mediator’s Summary of Issues</text>
-          <text x="205" y="136" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">4. Problem Solving on Each Issue</text>
-          <text x="205" y="156" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">5. Reaching Closure (Packaging Agreements)</text>
-          <text x="205" y="176" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">6. Writing & Signing  →  7. Healing & Reconciliation</text>
+          <path d="M 472 28 Q 525 28 532 58" className="stroke-teal-600 dark:stroke-teal-400 fill-none" strokeWidth="2" markerEnd="url(#med-arrow)" />
+          <path d="M 228 58 Q 235 28 288 28" className="stroke-teal-600 dark:stroke-teal-400 fill-none" strokeWidth="2" markerEnd="url(#med-arrow)" />
 
-          <rect x="593" y="24" width="150" height="176" rx="10" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" />
-          <text x="668" y="54" textAnchor="middle" className="fill-teal-700 dark:fill-teal-300 text-[12px] font-semibold">3. Post-Mediation</text>
-          <text x="668" y="82" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px]">Monitoring &</text>
-          <text x="668" y="102" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px]">Evaluation</text>
-          <text x="668" y="142" textAnchor="middle" className="fill-amber-700 dark:fill-amber-300 text-[10.5px]">(Or Med-Arb binding</text>
-          <text x="668" y="157" textAnchor="middle" className="fill-amber-700 dark:fill-amber-300 text-[10.5px]">decision if deadlocked)</text>
+          <rect x="18" y="62" width="166" height="196" rx="10" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" />
+          <text x="101" y="92" textAnchor="middle" className="fill-teal-700 dark:fill-teal-300 text-[11.5px] font-semibold">4. POST-MEDIATION</text>
+          <text x="101" y="112" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px]">(Monitoring &amp;</text>
+          <text x="101" y="128" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px]">Evaluation)</text>
+          <text x="101" y="168" textAnchor="middle" className="fill-amber-700 dark:fill-amber-300 text-[10.5px]">(Or Med-Arb binding</text>
+          <text x="101" y="183" textAnchor="middle" className="fill-amber-700 dark:fill-amber-300 text-[10.5px]">decision if deadlocked)</text>
+
+          <rect x="200" y="62" width="360" height="196" rx="10" className="fill-teal-50/70 dark:fill-teal-950/40 stroke-teal-500" strokeWidth="1.5" />
+          <text x="380" y="84" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[12.5px] font-semibold">3. MEDIATION ROAD MAP (7 Table Steps)</text>
+          <text x="218" y="110" className="fill-slate-800 dark:fill-slate-200 text-[11px]">1. Mediator’s Opening Remarks</text>
+          <text x="218" y="130" className="fill-slate-800 dark:fill-slate-200 text-[11px]">2. Parties Share Perspectives on the Problem</text>
+          <text x="218" y="150" className="fill-slate-800 dark:fill-slate-200 text-[11px]">3. Mediator’s Summary of Issues</text>
+          <text x="218" y="170" className="fill-slate-800 dark:fill-slate-200 text-[11px]">4. Problem Solving on Each Issue</text>
+          <text x="218" y="190" className="fill-slate-800 dark:fill-slate-200 text-[11px]">5. Reaching Closure (Summarizing &amp; Packaging)</text>
+          <text x="218" y="210" className="fill-slate-800 dark:fill-slate-200 text-[11px]">6. Writing and Signing of Agreement</text>
+          <text x="218" y="230" className="fill-slate-800 dark:fill-slate-200 text-[11px]">7. Healing and Reconciliation</text>
+
+          <rect x="576" y="62" width="166" height="196" rx="10" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" />
+          <text x="659" y="92" textAnchor="middle" className="fill-teal-700 dark:fill-teal-300 text-[11.5px] font-semibold">2. PRE-MEDIATION</text>
+          <text x="659" y="112" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[11px]">(Conciliation)</text>
+          <text x="659" y="148" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">Building trust &amp; readiness</text>
+          <text x="659" y="164" textAnchor="middle" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">before formal table talks</text>
+
+          <path d="M 576 160 L 564 160" className="stroke-teal-600 dark:stroke-teal-400" strokeWidth="2" markerEnd="url(#med-arrow)" />
+          <path d="M 200 160 L 188 160" className="stroke-teal-600 dark:stroke-teal-400" strokeWidth="2" markerEnd="url(#med-arrow)" />
+          <defs>
+            <marker id="med-arrow" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+              <path d="M0,0 L0,7 L6,3.5 z" className="fill-teal-600 dark:fill-teal-400" />
+            </marker>
+          </defs>
         </svg>
       );
 
@@ -398,27 +591,91 @@ export const LessonDiagram: React.FC<LessonDiagramProps> = ({ diagramId }) => {
 
     case 'lederach-transformation':
       return (
-        <svg viewBox="0 0 760 245" className="w-full h-auto" role="img" aria-label="Lederach Journey Metaphor and Miall Expanded Triangle">
+        <svg viewBox="0 0 760 245" className="w-full h-auto" role="img" aria-label="Lederach Journey Metaphor and Miall 5 Transformers">
           <rect x="20" y="20" width="340" height="205" rx="12" className="fill-teal-50/60 dark:fill-teal-950/35 stroke-teal-500" strokeWidth="1.5" />
           <text x="190" y="46" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[13px] font-semibold">Lederach’s Journey Metaphor (2003)</text>
           <text x="40" y="78" className="fill-slate-900 dark:fill-slate-100 text-[12px] font-semibold">Head:</text>
-          <text x="95" y="78" className="fill-slate-700 dark:fill-slate-300 text-[11.5px]">Envision & respond positively</text>
+          <text x="95" y="78" className="fill-slate-700 dark:fill-slate-300 text-[11.5px]">Envision &amp; respond positively</text>
           <text x="40" y="112" className="fill-slate-900 dark:fill-slate-100 text-[12px] font-semibold">Heart:</text>
-          <text x="95" y="112" className="fill-slate-700 dark:fill-slate-300 text-[11.5px]">Relationships & life-giving ebb/flow</text>
+          <text x="95" y="112" className="fill-slate-700 dark:fill-slate-300 text-[11.5px]">Relationships &amp; life-giving ebb/flow</text>
           <text x="40" y="146" className="fill-slate-900 dark:fill-slate-100 text-[12px] font-semibold">Hands:</text>
           <text x="95" y="146" className="fill-slate-700 dark:fill-slate-300 text-[11.5px]">Constructive hands-on change processes</text>
           <text x="40" y="180" className="fill-slate-900 dark:fill-slate-100 text-[12px] font-semibold">Legs/Feet:</text>
-          <text x="115" y="180" className="fill-slate-700 dark:fill-slate-300 text-[11.5px]">Reduce violence & increase justice</text>
-          <text x="40" y="204" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">Peace = dynamic "process-structure"</text>
+          <text x="115" y="180" className="fill-slate-700 dark:fill-slate-300 text-[11.5px]">Reduce violence &amp; increase justice</text>
+          <text x="40" y="204" className="fill-slate-600 dark:fill-slate-400 text-[10.5px]">Peace = dynamic &quot;process-structure&quot;</text>
 
           <rect x="385" y="20" width="355" height="205" rx="12" className="fill-slate-100 dark:fill-slate-800 stroke-slate-300 dark:stroke-slate-700" strokeWidth="1.5" />
-          <text x="562" y="46" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[13px] font-semibold">Hugh Miall’s Expanded Triangle & 5 Transformers</text>
+          <text x="562" y="46" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[13px] font-semibold">Hugh Miall’s 5 Transformers (2004)</text>
           <text x="405" y="76" className="fill-teal-700 dark:fill-teal-300 text-[11.5px] font-medium">• Contradiction → Context | Attitude → Memory | Behavior → Relation</text>
           <text x="405" y="108" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">1. Context Transformations (Global/Regional)</text>
-          <text x="405" y="130" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">2. Structure Transformations (Power & Markets)</text>
-          <text x="405" y="152" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">3. Actor Transformations (Leadership & Goals)</text>
-          <text x="405" y="174" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">4. Issue Transformations (Reframing & De-linking)</text>
-          <text x="405" y="196" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">5. Personal / Elite Transformations (Heart & Will)</text>
+          <text x="405" y="130" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">2. Structure Transformations (Power &amp; Markets)</text>
+          <text x="405" y="152" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">3. Actor Transformations (Leadership, Goals &amp; Changing Actors)</text>
+          <text x="405" y="174" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">4. Issue Transformations (Reframing &amp; De-linking)</text>
+          <text x="405" y="196" className="fill-slate-800 dark:fill-slate-200 text-[11.5px]">5. Personal / Elite Transformations (Heart &amp; Will)</text>
+        </svg>
+      );
+
+    case 'miall-expanded-triangle':
+      return (
+        <svg viewBox="0 0 760 320" className="w-full h-auto" role="img" aria-label="Figure 1: Expanding the Conflict Triangle — Transformers and Triggers at Different System Levels">
+          <defs>
+            <marker id="miall-arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L7,3 z" className="fill-slate-800 dark:fill-teal-300" />
+            </marker>
+          </defs>
+          {/* Outer concentric circles */}
+          <circle cx="380" cy="166" r="144" className="fill-slate-50 dark:fill-slate-900 stroke-slate-400 dark:stroke-slate-600" strokeWidth="1.5" />
+          <circle cx="380" cy="176" r="120" className="fill-white dark:fill-slate-900/90 stroke-slate-400 dark:stroke-slate-600" strokeWidth="1.5" />
+          <circle cx="380" cy="186" r="96" className="fill-teal-50/40 dark:fill-teal-950/30 stroke-teal-500 dark:stroke-teal-600" strokeWidth="1.5" />
+
+          {/* Level badges at top of each ring */}
+          <rect x="336" y="14" width="88" height="20" rx="4" className="fill-white dark:fill-slate-800 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="380" y="28" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[10.5px] font-semibold">global level</text>
+
+          <rect x="330" y="42" width="100" height="20" rx="4" className="fill-white dark:fill-slate-800 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="380" y="56" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[10.5px] font-semibold">regional level</text>
+
+          <rect x="318" y="70" width="124" height="20" rx="4" className="fill-white dark:fill-slate-800 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="380" y="84" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[10.5px] font-semibold">state/society level</text>
+
+          <rect x="348" y="96" width="64" height="18" rx="4" className="fill-teal-50 dark:fill-teal-950 stroke-teal-500" />
+          <text x="380" y="109" textAnchor="middle" className="fill-teal-800 dark:fill-teal-300 text-[10.5px] font-semibold">context</text>
+
+          {/* Inner ABC Triangle */}
+          <polygon points="380,124 320,218 440,218" className="fill-white dark:fill-slate-900 stroke-slate-800 dark:stroke-teal-300" strokeWidth="2" />
+          <text x="380" y="146" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[12px] font-bold">C</text>
+          <text x="338" y="211" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[12px] font-bold">A</text>
+          <text x="422" y="211" textAnchor="middle" className="fill-slate-900 dark:fill-slate-100 text-[12px] font-bold">B</text>
+
+          {/* Context elements inside state/society ring */}
+          <text x="322" y="134" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[10px] font-medium">development</text>
+          <text x="438" y="134" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[10px] font-medium">governance</text>
+          <text x="306" y="172" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[10px] font-medium">institutions</text>
+          <text x="454" y="172" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[10px] font-medium">culture</text>
+
+          <rect x="308" y="226" width="66" height="18" rx="4" className="fill-white dark:fill-slate-800 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="341" y="239" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[10px] font-medium">memories</text>
+
+          <rect x="386" y="226" width="76" height="18" rx="4" className="fill-white dark:fill-slate-800 stroke-slate-400 dark:stroke-slate-600" />
+          <text x="424" y="239" textAnchor="middle" className="fill-slate-800 dark:fill-slate-200 text-[10px] font-medium">relationships</text>
+
+          <text x="380" y="264" textAnchor="middle" className="fill-slate-700 dark:fill-slate-300 text-[10.5px] font-medium">communities</text>
+
+          {/* Left Box: Transformers */}
+          <rect x="18" y="130" width="166" height="114" rx="8" className="fill-teal-800 dark:fill-teal-700" />
+          <text x="101" y="156" textAnchor="middle" className="fill-white text-[12px] font-bold">transformers</text>
+          <text x="101" y="175" textAnchor="middle" className="fill-teal-100 text-[11px]">e.g. Track I,</text>
+          <text x="101" y="192" textAnchor="middle" className="fill-teal-100 text-[11px]">Track II, Track III</text>
+          <text x="101" y="209" textAnchor="middle" className="fill-teal-100 text-[11px]">initiatives</text>
+          <path d="M 186 184 L 322 184" className="stroke-slate-800 dark:stroke-teal-300" strokeWidth="2.5" markerEnd="url(#miall-arrow)" />
+
+          {/* Right Box: Triggers */}
+          <rect x="576" y="118" width="166" height="118" rx="8" className="fill-slate-800 dark:fill-slate-700" />
+          <text x="659" y="144" textAnchor="middle" className="fill-white text-[12px] font-bold">triggers</text>
+          <text x="659" y="163" textAnchor="middle" className="fill-slate-200 text-[11px]">e.g. arms sales,</text>
+          <text x="659" y="180" textAnchor="middle" className="fill-slate-200 text-[11px]">diasporas, overspill</text>
+          <text x="659" y="197" textAnchor="middle" className="fill-slate-200 text-[11px]">of regional conflicts</text>
+          <path d="M 574 184 L 438 184" className="stroke-slate-800 dark:stroke-teal-300" strokeWidth="2.5" markerEnd="url(#miall-arrow)" />
         </svg>
       );
 

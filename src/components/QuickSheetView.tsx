@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, ChevronUp, Printer, Search, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronUp, Printer, Search, X } from 'lucide-react';
 import {
   QUICK_SHEET_GROUPS,
   QuickDefinitionSubItem,
@@ -12,6 +12,7 @@ type SummaryMode = 'detailed' | 'short';
 interface QuickSearchMatch {
   targetId: string;
   moduleId: ModuleId;
+  lessonNumber: number;
   word: string;
   parentWord?: string;
   preview: string;
@@ -21,6 +22,7 @@ function collectSubMatches(
   sub: QuickDefinitionSubItem,
   targetId: string,
   moduleId: ModuleId,
+  lessonNumber: number,
   parentWord: string,
   q: string,
   out: QuickSearchMatch[]
@@ -30,6 +32,7 @@ function collectSubMatches(
     out.push({
       targetId,
       moduleId,
+      lessonNumber,
       word: sub.word,
       parentWord,
       preview: sub.shortMeaning,
@@ -37,7 +40,7 @@ function collectSubMatches(
   }
   if (sub.subItems) {
     sub.subItems.forEach((nested, idx) => {
-      collectSubMatches(nested, `${targetId}-${idx}`, moduleId, sub.word, q, out);
+      collectSubMatches(nested, `${targetId}-${idx}`, moduleId, lessonNumber, sub.word, q, out);
     });
   }
 }
@@ -160,10 +163,12 @@ const SubDefinitionRow: React.FC<{
 
 interface QuickSheetViewProps {
   externalSearchRequest?: { query: string; nonce: number } | null;
+  onJumpToLesson: (lessonId: string) => void;
 }
 
 export const QuickSheetView: React.FC<QuickSheetViewProps> = ({
   externalSearchRequest,
+  onJumpToLesson,
 }) => {
   const [moduleFilter, setModuleFilter] = useState<'all' | ModuleId>('all');
   const [summaryMode, setSummaryMode] = useState<SummaryMode>('detailed');
@@ -194,6 +199,7 @@ export const QuickSheetView: React.FC<QuickSheetViewProps> = ({
           results.push({
             targetId: entryId,
             moduleId: group.moduleId,
+            lessonNumber: group.lessonNumber,
             word: entry.word,
             preview: entry.shortMeaning,
           });
@@ -204,6 +210,7 @@ export const QuickSheetView: React.FC<QuickSheetViewProps> = ({
               sub,
               `${entryId}-s${sIdx}`,
               group.moduleId,
+              group.lessonNumber,
               entry.word,
               normalizedQuery,
               results
@@ -238,6 +245,13 @@ export const QuickSheetView: React.FC<QuickSheetViewProps> = ({
     },
     [moduleFilter]
   );
+
+  const scrollToLessonSection = useCallback((lessonId: string) => {
+    const el = document.getElementById(`qs-lesson-${lessonId}`);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, []);
 
   // Keep active target synchronized when search changes without yanking scroll mid-typing
   useEffect(() => {
@@ -275,6 +289,7 @@ export const QuickSheetView: React.FC<QuickSheetViewProps> = ({
           results.push({
             targetId: entryId,
             moduleId: group.moduleId,
+            lessonNumber: group.lessonNumber,
             word: entry.word,
             preview: entry.shortMeaning,
           });
@@ -285,6 +300,7 @@ export const QuickSheetView: React.FC<QuickSheetViewProps> = ({
               sub,
               `${entryId}-s${sIdx}`,
               group.moduleId,
+              group.lessonNumber,
               entry.word,
               q,
               results
@@ -333,7 +349,12 @@ export const QuickSheetView: React.FC<QuickSheetViewProps> = ({
         subDefinitions += e.subItems ? e.subItems.length : 0;
       }
     }
-    return { entries, subDefinitions, total: entries + subDefinitions };
+    return {
+      lessons: visibleGroups.length,
+      entries,
+      subDefinitions,
+      total: entries + subDefinitions,
+    };
   }, [visibleGroups]);
 
   return (
@@ -347,14 +368,14 @@ export const QuickSheetView: React.FC<QuickSheetViewProps> = ({
             <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
               {summaryMode === 'short' ? (
                 <>
-                  <strong>Short Summary mode:</strong> Direct-to-the-point{' '}
-                  <strong>Word: meaning</strong> definitions with indented sub-concepts for rapid
-                  recall.
+                  <strong>Short Summary mode:</strong> Per-lesson direct-to-the-point{' '}
+                  <strong>Word: meaning</strong> definitions. Click any lesson link to open that
+                  full lesson.
                 </>
               ) : (
                 <>
-                  Complete exam definitions organized in <strong>Word: meaning</strong> format with
-                  indented sub-concepts, theorists, laws, and Mindanao customary terms.
+                  Complete exam definitions separated by lesson in <strong>Word: meaning</strong>{' '}
+                  format. Click any <strong>Lesson</strong> button to jump straight to that lesson.
                 </>
               )}
             </p>
@@ -422,8 +443,8 @@ export const QuickSheetView: React.FC<QuickSheetViewProps> = ({
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <span className="text-xs font-mono-tabular text-slate-500 dark:text-slate-400">
-              {totalCounts.total} definitions ({totalCounts.entries} terms ·{' '}
-              {totalCounts.subDefinitions} sub-items)
+              {totalCounts.lessons} lessons · {totalCounts.total} definitions (
+              {totalCounts.entries} terms · {totalCounts.subDefinitions} sub-items)
             </span>
 
             {/* Jump-to-definition Search Bar + Stepper + Dropdown */}
@@ -529,7 +550,7 @@ export const QuickSheetView: React.FC<QuickSheetViewProps> = ({
                               {match.word}
                             </span>
                             <span className="text-[10px] font-mono-tabular text-teal-700 dark:text-teal-400 shrink-0">
-                              Mod {match.moduleId}
+                              Mod {match.moduleId} · L{match.lessonNumber}
                             </span>
                           </div>
                           {match.parentWord && (
@@ -548,20 +569,63 @@ export const QuickSheetView: React.FC<QuickSheetViewProps> = ({
               )}
             </div>
           </div>
+
+          {/* Per-lesson Quick Sheet section index */}
+          <div className="pt-2 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-1.5">
+            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mr-1">
+              Jump to section:
+            </span>
+            {visibleGroups.map((group) => {
+              const sectionTitle =
+                group.title ||
+                `Module ${group.moduleId} · Lesson ${group.lessonNumber} — ${group.lessonTitle}`;
+              return (
+                <button
+                  key={group.lessonId}
+                  type="button"
+                  onClick={() => scrollToLessonSection(group.lessonId)}
+                  title={`${sectionTitle} — scroll to section`}
+                  className="min-h-[32px] px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 hover:bg-teal-50 dark:hover:bg-teal-950/50 hover:border-teal-300 dark:hover:border-teal-700 text-[11px] font-mono-tabular font-medium text-slate-700 dark:text-slate-300 hover:text-teal-800 dark:hover:text-teal-300 transition-colors whitespace-nowrap shrink-0"
+                >
+                  M{group.moduleId}·L{group.lessonNumber}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       <div className="space-y-5 sm:space-y-6">
-        {visibleGroups.map((group) => (
+        {visibleGroups.map((group) => {
+          const sectionTitle =
+            group.title ||
+            `Module ${group.moduleId} · Lesson ${group.lessonNumber} — ${group.lessonTitle}`;
+          return (
           <section
             key={group.id}
-            className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-4"
+            id={`qs-lesson-${group.lessonId}`}
+            className="scroll-mt-28 md:scroll-mt-24 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-6 space-y-4"
           >
-            <div className="border-b border-slate-200 dark:border-slate-800 pb-2.5">
-              <h2 className="text-lg font-semibold text-slate-900 dark:text-slate-100">
-                {group.title}
-              </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{group.subtitle}</p>
+            <div className="border-b border-slate-200 dark:border-slate-800 pb-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+              <div>
+                <h2 className="text-base sm:text-lg font-semibold text-slate-900 dark:text-slate-100">
+                  {sectionTitle}
+                </h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                  {group.subtitle}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onJumpToLesson(group.lessonId)}
+                title={`Open Module ${group.moduleId} · Lesson ${group.lessonNumber}: ${group.lessonTitle}`}
+                className="no-print min-h-[38px] px-3 py-1.5 rounded-lg border border-teal-200 dark:border-teal-800 bg-teal-50 dark:bg-teal-950/50 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-xs font-semibold text-teal-800 dark:text-teal-300 transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 self-start sm:self-center"
+              >
+                <span>
+                  Lesson {group.lessonNumber}
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
             </div>
 
             <div className="divide-y divide-slate-100 dark:divide-slate-800/80">
@@ -608,7 +672,8 @@ export const QuickSheetView: React.FC<QuickSheetViewProps> = ({
               })}
             </div>
           </section>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

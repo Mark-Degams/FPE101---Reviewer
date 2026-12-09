@@ -327,6 +327,13 @@ export const MODULE_3_LESSONS: Lesson[] = [
     diagramId: 'oppression-and-nonviolence',
     diagramCaption:
       'Escalation chain from cognitive Stereotype to affective Prejudice, behavioral Discrimination, systemic Oppression—countered by Nonviolent Direct Action.',
+    extraDiagrams: [
+      {
+        diagramId: 'causes-emergence-spiral',
+        caption:
+          'Illustration of the Causes and Emergence of Conflicts: Sequence of events (p. 119) — concentric progression from Causes & Conditions favourable to conflict through Tensions, Incident, and Conflict.',
+      },
+    ],
     sections: [
       {
         heading: 'Personal Dimension: Emotions, Human Needs & Cultural Values',
@@ -575,7 +582,7 @@ export const MODULE_3_LESSONS: Lesson[] = [
       },
     ],
     concreteExamples: [
-      'Module Sample Tree (p. 130): Roots = "Unjust Law"; Trunk = "Core Problem"; Branches/Leaves = "fear" and "unfair."',
+      'Module Sample Tree (p. 130 — Ethnic Alienation): Core Problem (Trunk) = "ETHNIC ALIENATION"; Causes (Roots) = "Corrupt political leaders", "Freedom & Equity", "Current constituencies", "Unequal development", and "Unjust Law"; Effects (Branches/Leaves) = "fear", "unfair representation", "looting", "hatred & suspicion", and "killing".',
       'Mindanao Conflict Tree: Roots = historical land dispossession & inequality; Trunk = contested autonomy & ancestral domain; Branches = displacement, trauma, & violent skirmishes.',
     ],
     examTraps: [
@@ -637,17 +644,22 @@ export const MODULE_3_LESSONS: Lesson[] = [
           'The module’s historical timeline traces how pre-colonial sovereignty gave way to centuries of division, resettlement, and armed resistance:',
         ],
         table: {
-          title: 'Mindanao Historical Conflict Timeline',
+          title: 'Mindanao Historical Conflict Timeline (Complete Module Table, pp. 133–134)',
           headers: ['Time Period', 'Key Events & Turning Points'],
           rows: [
-            ['1450 & Early 1500s', 'Establishment of the Sultanate of Sulu (1450), followed by the Sultanates of Maguindanao and Buayan.'],
-            ['1521–1898 (Spanish Era)', 'Advent of Christianity; "divide and conquer" using Christianized natives against the Moro (sparking mutual prejudices and political/economic control); Sultan Kudarat’s resistance; 1645 Sulu–Spanish Treaty; 1876 destruction of the Sulu fleet by Spain.'],
-            ['1889–1945 (American Regime)', 'War vs. the Moro; Public School System; Public Land Act; Settlement Projects & Agricultural Colonies. July 1, 1902 Philippine Bill recognized distinctions among Moro, "pagan," and Christian Filipinos and adapted governance; Philippine Commission created agricultural colonies.'],
-            ['1946–1971 (Philippine Republic)', 'Accelerated resettlement programs; widespread land grabbing; Moro and Lumad pushed further into margins; settler political control; subdivision of political territories.'],
-            ['1972 (Marcos Dictatorship)', 'Martial Law; massacres (Wao, Jabidah); more settlements and MNC expansion/land grabbing; founding of the Moro National Liberation Front (MNLF).'],
-            ['1972–1977', '1972–1975 Moro–Filipino war; 1976 Tripoli Agreement (GPH & MNLF); 1977 splintering of MNLF and birth of the Moro Islamic Liberation Front (MILF).'],
-            ['1986 Onwards', 'Continued elite/capitalist exploitation; marginalization of poor farmers/fisherfolk; persistent stereotyping & militarization; other armed groups; Moro demand for right to self-determination; Lumad ancestral domain claims; volatile MILF–GRP talks; persistent poverty, illiteracy, and unstable peace & order.'],
-            ['2000 & 2008', '2000: President Estrada declared "All-out War" against MILF (later ousted in 2001). 2008: MOA-AD with MILF not signed due to Supreme Court TRO → selected war in Lanao provinces.'],
+            ['1280 AD (Pre-Colonial)', 'Advent of Islam in the Philippines.'],
+            ['1450', 'Sultanate in Sulu established.'],
+            ['1619', 'Sultanate in Maguindanao established from the principalities of Maguindanao and Buayan.'],
+            ['1521–1898 (Spanish Era)', 'Advent of Christianity; "divide and conquer" using Christianized natives versus the Moro; beginning of mutual prejudices and political/economic control.'],
+            ['1636, 1645 & 1876', '1636: Simuay Treaty between Maguindanao Sultan Kudarat and Spain. 1645: Sulu–Spanish Treaty. 1876: Destruction of the Sulu fleet by the Spaniards.'],
+            ['1898', 'Treaty of Paris (ceding the Philippines, including unconquered Moro areas, from Spain to the United States).'],
+            ['1889–1945 (American Regime)', 'War vs. the Moro; Public School System; Public Land Act; Settlement Projects & Agricultural Colonies. July 1, 1902 Philippine Bill recognized distinctions among Moro, "pagan," and Christian Filipinos and adapted governance; 1903: Moro province recognized; 1907: Agusan province recognized; 1913: Act No. 2254 passed creating the Philippine Commission establishing agricultural colonies.'],
+            ['1946–1971 (Philippine Republic)', 'Accelerated resettlement programs; land grabbing; Moro and Lumad pushed further away; politics control of settlers; subdivision of political territories.'],
+            ['1972 (Marcos Dictatorship)', 'Martial Law; massacres (Wao, Jabidah, etc.); more settlements & MNCs/land grabbing; established the MNLF.'],
+            ['1972–1977', '1972–1975 Moro–Filipino war; 1976 Tripoli Agreement (GPH and MNLF); 1977 splinters of MNLF and birth of the MILF.'],
+            ['1986 Onwards', 'Continued elite/capitalist exploitation; marginalization of poor farmers/fisherfolk; persistent stereotyping & militarization; presence of other armed groups; Moro demands for right to self-determination; Lumad ancestral domain claims; volatile MILF–GRP talks; culture of poverty, illiteracy, and unstable peace & order.'],
+            ['1989 · 1992 · 1996 · 1997', '1989: Organic Act for ARMM (RA 6734). 1992: National Unification Commission (NUC). 1996: Jakarta Agreement (GPH–MNLF peace accord). 1997: Creation of SPCPD.'],
+            ['2000 & 2008', '2000: President Estrada declared All-out-war (ousted in 2001). 2008: MOA-AD Agreement with MILF not signed due to Supreme Court TRO → selected war in Lanao provinces.'],
           ],
         },
       },

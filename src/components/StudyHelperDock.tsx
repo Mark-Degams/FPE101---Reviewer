@@ -928,7 +928,7 @@ export function StudyHelperDock({
                           <span>FPE 101 FAQ &amp; Reviewer Study Chat</span>
                         </div>
                         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                          Ask any definition, module summary, or exam comparison from Modules 3–5. Answers are extracted live from the textbook, 41 exam FAQs, and 66 glossary terms—then follow up with{' '}
+                          Ask any definition, module summary, or exam comparison from Modules 3–5. Answers are extracted live from the textbook, 41 exam FAQs, and 70 glossary terms—then follow up with{' '}
                           <strong className="font-medium text-slate-800 dark:text-slate-100">
                             “Give an example”
                           </strong>

@@ -18,7 +18,14 @@ export const MODULE_5_LESSONS: Lesson[] = [
       'Conflict transformation transcends issue-by-issue settlement by viewing peace as a dynamic "process-structure" that transforms personal hearts, relational webs, cultural memories, and unjust social structures.',
     diagramId: 'lederach-transformation',
     diagramCaption:
-      'Lederach’s Journey Metaphor (Head, Heart, Hands, Legs & Feet) alongside Hugh Miall’s Expanded Conflict Triangle (Context, Memory, Relation).',
+      'Lederach’s Journey Metaphor (Head, Heart, Hands, Legs & Feet) alongside Hugh Miall’s 5 Transformers (2004).',
+    extraDiagrams: [
+      {
+        diagramId: 'miall-expanded-triangle',
+        caption:
+          'Figure 1 (Miall, 2004 — p. 179): Expanding the Conflict Triangle — Transformers (Track I, II, III initiatives) and Triggers (arms sales, diasporas, overspill) across system levels.',
+      },
+    ],
     sections: [
       {
         heading: 'Why Conflict Transformation Aimed Higher Than Conflict Resolution',
@@ -84,6 +91,7 @@ export const MODULE_5_LESSONS: Lesson[] = [
         heading: 'Hugh Miall (2004): Multi-Dimensional Task & Five Transformers',
         paragraphs: [
           'Hugh Miall warns against viewing conflict too narrowly at the party level while ignoring wider background forces (such as globalization’s marginalization of fragile states and markets of violence). Expanding Galtung’s triangle, Miall links Contradiction → Context (society, governance, regional/global backdrop), Attitude → Memory (how groups socially construct past grievances), and Behavior → Relation (the whole fabric of interaction).',
+          'As shown in Figure 1 (p. 179), Miall nests the ABC triangle (supported by memories and relationships inside development, governance, institutions, culture, and communities) within concentric state/society, regional, and global levels—acted upon externally by constructive Transformers (Track I, Track II, and Track III initiatives) and destabilizing Triggers (such as arms sales, diasporas, and overspill of regional conflicts).',
         ],
         table: {
           title: 'Table 1: Hugh Miall’s Five Transformers of Conflict',
@@ -91,7 +99,7 @@ export const MODULE_5_LESSONS: Lesson[] = [
           rows: [
             ['1. Context Transformations', 'Global / Regional · Long-term', 'Change in the international or regional environment; shifts in geopolitical/economic context.'],
             ['2. Structure Transformations', 'State / Society · Long-term', 'Change from asymmetric to symmetric relations; change in power structures; transforming "markets of violence."'],
-            ['3. Actor Transformations', 'Conflict Party / Elites · Rapid/Sequential', 'Changes of leadership; changes of goals; intra-party change; change in a party’s constituencies.'],
+            ['3. Actor Transformations', 'Conflict Party / Elites · Rapid/Sequential', 'Changes of leadership; changes of goals; intra-party change; change in a party’s constituencies; changing actors.'],
             ['4. Issue Transformations', 'Conflict Party / Elites · Rapid/Sequential', 'Transcendence of contested issues; constructive compromise; changing issues; de-linking or re-linking issues.'],
             ['5. Personal / Elite Transformations', 'Individual Level · Rapid/Sequential', 'Changes of perspective; changes of heart; changes of will; gestures of conciliation.'],
           ],
@@ -207,7 +215,7 @@ export const MODULE_5_LESSONS: Lesson[] = [
     moduleTitle: 'Module 5: Conflict Transformation as Transcendence',
     lessonNumber: 3,
     title: 'Humility and Closure',
-    sourcePages: 'Pages 185–186',
+    sourcePages: 'Pages 185–187',
     readMinutes: 6,
     objectives: [
       'Articulate humility as a moral virtue through cultural and philosophical traditions.',
@@ -237,6 +245,13 @@ export const MODULE_5_LESSONS: Lesson[] = [
         paragraphs: [
           'Closure is literally "the end" of conflict. Rather than cold avoidance or silence, true closure signifies emotional readiness to begin a more meaningful relationship—calling for the celebration of a brand new self, a better self.',
           'To internalize lived harmony and forgiveness, the curriculum pairs reflective forgiveness-letter writing with cultural verses (such as Tao Te Ching Chapter 22) and classic peace songs: "Ebony and Ivory," "What a Wonderful World," "If We Hold On Together," "Where Is the Love?," and "What’s Going On?"',
+        ],
+      },
+      {
+        heading: 'Module Conclusion: MSU’s Peace Mission in MINSUPALA (p. 187)',
+        paragraphs: [
+          'The textbook closes by framing Mindanao State University (MSU) as an indispensable educational mission in the MINSUPALA (Mindanao, Sulu, and Palawan) region—called to transform not only students’ minds and hearts, but first the teachers handling FPE 101 as living mediums in promoting a culture of peace.',
+          'Equipping people with understanding of peace, conflict, barriers to peace, and conflict resolution is vital for survival as a Filipino people and nation—advancing peace education as a catalyst toward a culture of peace where “children can sing, dance, laugh and enjoy together.”',
         ],
       },
     ],

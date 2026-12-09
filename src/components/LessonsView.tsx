@@ -519,6 +519,30 @@ export const LessonsView: React.FC<LessonsViewProps> = ({
             </figcaption>
           </figure>
 
+          {/* Additional Textbook Figures (when lesson has multiple diagrams) */}
+          {currentLesson.extraDiagrams && currentLesson.extraDiagrams.length > 0 && (
+            <div className="space-y-4">
+              {currentLesson.extraDiagrams.map((extra) => (
+                <figure
+                  key={extra.diagramId}
+                  className="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 p-3 sm:p-4 space-y-2"
+                >
+                  <div className="sm:hidden text-[11px] text-slate-500 dark:text-slate-400 text-center">
+                    Swipe diagram horizontally to inspect labels →
+                  </div>
+                  <div className="overflow-x-auto pb-1">
+                    <div className="min-w-[560px] sm:min-w-0">
+                      <LessonDiagram diagramId={extra.diagramId} />
+                    </div>
+                  </div>
+                  <figcaption className="text-xs text-slate-500 dark:text-slate-400 text-center">
+                    {extra.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
+
           {/* Structured Lesson Sections */}
           <div className="space-y-7 sm:space-y-8">
             {currentLesson.sections.map((section, sIdx) => (

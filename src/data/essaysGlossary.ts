@@ -400,6 +400,7 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     lessonId: 'm3-l6',
     category: 'Analysis Tool',
     definition: 'Graphic sorting tool mapping structural root causes (Roots), manifest core issues (Trunk), and dynamic factors/effects (Branches & Leaves).',
+    contextNote: 'Textbook p. 130 sample: Trunk = ETHNIC ALIENATION; Roots = Corrupt political leaders, Freedom & Equity, Unequal development, Unjust Law; Leaves/Effects = fear, unfair representation, looting, killing.',
   },
   {
     id: 'g-19',
@@ -788,6 +789,38 @@ export const GLOSSARY_TERMS: GlossaryTerm[] = [
     lessonId: 'm5-l1',
     category: 'Transformation Model',
     definition: 'Principles defining transformation as nonviolent, suited to intractable conflict, gradual/multi-level, consensus-seeking, socially integrated, and locally adapted without rigid blueprints.',
+  },
+  {
+    id: 'g-67',
+    term: 'Panorogonan & Ulama',
+    moduleId: 4,
+    lessonId: 'm4-l5',
+    category: 'Mindanao Customary ADR',
+    definition: 'Traditional mediators appointed in Step b of Taritib/Ijmah settlement: Ulama (Islamic religious scholars) and Panorogonan (group of traditional leaders such as Sultan, Datu, or Bai-a labi).',
+  },
+  {
+    id: 'g-68',
+    term: 'Debate vs. Dialogue (Module 4, p. 158)',
+    moduleId: 4,
+    lessonId: 'm4-l2',
+    category: 'Communication',
+    definition: 'Debate is combative, assumes one right answer, listens for flaws, and seeks a vote/ratification; Dialogue is collaborative, values empathy and equality, reveals assumptions, and discovers options without forcing closure.',
+  },
+  {
+    id: 'g-69',
+    term: 'Three Steps to Dialogue & 7-Step Process',
+    moduleId: 4,
+    lessonId: 'm4-l2',
+    category: 'Communication',
+    definition: 'Sequential peacebuilding dialogue framework: (1) Know Where You Stand (Vision, Goals, Values, Situation) → (2) Meet the Other (Dialogue, Interests, Break Stereotypes) → (3) See What We Can Do Together (Explore Options, Joint Action), backed by 7 safeguards including a safe place and no hidden agenda.',
+  },
+  {
+    id: 'g-70',
+    term: 'Transformers (Tracks I–III) & Triggers (Miall Fig. 1)',
+    moduleId: 5,
+    lessonId: 'm5-l1',
+    category: 'Transformation Model',
+    definition: 'In Hugh Miall’s Figure 1 (p. 179), Track I, II, and III Transformers push nested Global/Regional/State-Society levels toward peace, while destabilizing Triggers include arms sales, diasporas, and overspill of regional conflicts.',
   },
 ];
 
