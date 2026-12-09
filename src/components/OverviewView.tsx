@@ -15,7 +15,10 @@ import { ModuleId, NavTab, StudyProgress } from '../types/study';
 interface OverviewViewProps {
   progress: StudyProgress;
   onNavigate: (tab: NavTab) => void;
-  onLaunchQuizMode: (mode: 'missed' | 'direct' | 'all', moduleFilter?: ModuleId | 'all') => void;
+  onLaunchQuizMode: (
+    mode: 'missed' | 'direct' | 'all' | 'sheet',
+    moduleFilter?: ModuleId | 'all'
+  ) => void;
   onOpenLesson: (lessonId: string) => void;
   onResetProgress: () => void;
 }

@@ -69,7 +69,7 @@ export default function App() {
   // Navigation / filter states across sections
   const [selectedLessonId, setSelectedLessonId] = useState<string>(LESSONS[0].id);
   const [quizModuleFilter, setQuizModuleFilter] = useState<'all' | ModuleId>('all');
-  const [quizTypeFilter, setQuizTypeFilter] = useState<'all' | 'mcq' | 'direct'>('direct');
+  const [quizTypeFilter, setQuizTypeFilter] = useState<'all' | 'mcq' | 'direct' | 'sheet'>('direct');
   const [quizMissedOnly, setQuizMissedOnly] = useState<boolean>(false);
   const [quickSheetSearchRequest, setQuickSheetSearchRequest] = useState<{
     query: string;
@@ -194,13 +194,16 @@ export default function App() {
   );
 
   const handleLaunchQuizMode = useCallback(
-    (mode: 'missed' | 'direct' | 'all', moduleFilter: ModuleId | 'all' = 'all') => {
+    (mode: 'missed' | 'direct' | 'all' | 'sheet', moduleFilter: ModuleId | 'all' = 'all') => {
       setQuizModuleFilter(moduleFilter);
       if (mode === 'missed') {
         setQuizTypeFilter('all');
         setQuizMissedOnly(true);
       } else if (mode === 'direct') {
         setQuizTypeFilter('direct');
+        setQuizMissedOnly(false);
+      } else if (mode === 'sheet') {
+        setQuizTypeFilter('sheet');
         setQuizMissedOnly(false);
       } else {
         setQuizTypeFilter('all');
