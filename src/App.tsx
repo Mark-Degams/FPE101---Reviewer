@@ -23,17 +23,28 @@ const DEFAULT_PROGRESS: StudyProgress = {
   mockExamHistory: [],
 };
 
+function isPlainObject(val: unknown): val is Record<string, unknown> {
+  return typeof val === 'object' && val !== null && !Array.isArray(val);
+}
+
 function loadInitialProgress(): StudyProgress {
   try {
     const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
     if (!raw) return DEFAULT_PROGRESS;
     const parsed = JSON.parse(raw) as Partial<StudyProgress>;
+    if (!isPlainObject(parsed)) return DEFAULT_PROGRESS;
     return {
       reviewedLessons: Array.isArray(parsed.reviewedLessons) ? parsed.reviewedLessons : [],
-      quizAnswers: parsed.quizAnswers || {},
+      quizAnswers: isPlainObject(parsed.quizAnswers)
+        ? (parsed.quizAnswers as StudyProgress['quizAnswers'])
+        : {},
       missedQuestionIds: Array.isArray(parsed.missedQuestionIds) ? parsed.missedQuestionIds : [],
-      essayDrafts: parsed.essayDrafts || {},
-      essayRubrics: parsed.essayRubrics || {},
+      essayDrafts: isPlainObject(parsed.essayDrafts)
+        ? (parsed.essayDrafts as StudyProgress['essayDrafts'])
+        : {},
+      essayRubrics: isPlainObject(parsed.essayRubrics)
+        ? (parsed.essayRubrics as StudyProgress['essayRubrics'])
+        : {},
       mockExamHistory: Array.isArray(parsed.mockExamHistory) ? parsed.mockExamHistory : [],
     };
   } catch {

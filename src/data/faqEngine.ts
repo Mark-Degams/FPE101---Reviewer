@@ -516,8 +516,9 @@ function tokenizeContent(input: string): string[] {
 }
 
 function splitSentences(paragraph: string): string[] {
-  const parts = paragraph
-    .split(/(?<=[.!?])\s+(?=[A-Z"(])/)
+  const marked = paragraph.replace(/([.!?])\s+(?=[A-Z"(])/g, '$1\u0000');
+  const parts = marked
+    .split('\u0000')
     .map((s) => s.trim())
     .filter((s) => s.length >= 20);
   return parts.length > 0 ? parts : [paragraph];
